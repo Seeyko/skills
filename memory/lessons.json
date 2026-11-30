@@ -710,6 +710,33 @@
       "why": "Correction : voir le nom du service commun à la connexion « c'est biz », et un retour arrière reconnectait après la déconnexion.",
       "check": "Depuis chaque produit, la connexion ne montre que lui ; après la déconnexion, le retour arrière ne reconnecte pas.",
       "source": "playbook:architecture/invisible-shared-login · skills/design-backend"
+    },
+    {
+      "key": "design/dark-mode-own-design",
+      "topic": "design",
+      "rule": "Le mode sombre se repense dans l'univers de l'app (palette, textures), jamais une inversion des couleurs.",
+      "when": "quand on ajoute ou relit un mode sombre",
+      "why": "Demande : un mode sombre « vraiment original, quitte à refaire toutes les textures ».",
+      "check": "De nuit, chaque écran garde l'univers de l'app et aucune surface claire n'écrase le reste.",
+      "source": "playbook:design/dark-mode-own-design · skills/design-interface"
+    },
+    {
+      "key": "app.release/quality-audit",
+      "topic": "app.release",
+      "rule": "Avant une version importante, auditer l'app entière contre une liste publique d'excellence iOS, puis appliquer ce qui sert la personne.",
+      "when": "avant une version importante d'une app iOS",
+      "why": "Demande : un audit complet d'après une liste d'excellence partagée, puis « applique tout ».",
+      "check": "Chaque point de la liste a un verdict (fait, sans objet, écarté avec sa raison).",
+      "source": "playbook:app.release/quality-audit · skills/new-mobile-app"
+    },
+    {
+      "key": "architecture/role-revokes-grants",
+      "topic": "architecture",
+      "rule": "Retirer un rôle retire les droits qu'il donnait, sauf si un autre rôle les donne encore.",
+      "when": "quand on conçoit des rôles et des permissions",
+      "why": "Correction : un compte gardait ses permissions après avoir perdu le rôle qui les donnait.",
+      "check": "Un test retire le dernier rôle qui donne une permission et vérifie qu'elle part, avec sa trace.",
+      "source": "playbook:architecture/role-revokes-grants · skills/design-backend"
     }
   ]
 }
