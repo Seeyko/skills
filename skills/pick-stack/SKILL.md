@@ -12,7 +12,7 @@ Une stack de développeur solo : peu chère, auto-hébergée quand c'est simple,
 | Machine | Rôle |
 |---|---|
 | **Un Mac toujours allumé** (un Mac mini suffit) | Builds iOS, Xcode, simulateur, App Store Connect (CLI et API), runners GitHub Actions auto-hébergés, session à distance permanente, navigateur connecté. **Un seul build et un seul simulateur à la fois**, avec `nice`, quand la charge est basse. |
-| **Un SSD externe** sur le Mac | Tout ce qui est lourd : VM docker, caches (go, bun, npm, gradle, cocoapods, swiftpm, playwright), DerivedData, worktrees, résultats de tests, médias générés. Le disque interne se remplit vite. |
+| **Un SSD externe** sur le Mac | Tout ce qui est lourd : VM docker, caches (go, bun, gradle, cocoapods, swiftpm, playwright), DerivedData, worktrees, résultats de tests, médias générés. Le disque interne se remplit vite. |
 | **Un VPS avec Dokploy** | Les side-projects : API, sites statiques, page de statut, outils auto-hébergés (planification de posts, mail, wiki). Lire est libre, écrire en prod demande l'accord écrit. |
 | **Un VPS dédié à la prod** d'un projet qui compte | Son runner de déploiement non-root, ses sauvegardes sur un stockage objet. |
 | **Tailscale** | Tous les accès d'administration. |
@@ -40,11 +40,18 @@ Une stack de développeur solo : peu chère, auto-hébergée quand c'est simple,
 | App iOS | SwiftUI (iOS 17 au moins, iOS 26 et Liquid Glass si possible), Swift 6, XcodeGen. Une API minimale si besoin. |
 | App iOS + web | Monorepo Bun : API Hono + Drizzle + Postgres (PGlite en test), PWA Vite + React + shadcn, client iOS SwiftUI, logique partagée sur le serveur ou dans un moteur commun avec son port Swift. |
 | Plateforme web + mobile | API Go, web React + Vite + Tailwind 4 + shadcn, mobile Flutter, Postgres. Tests e2e Playwright fullstack, intégration, golden. Lint Oxlint (avec anti-slop), oxfmt, tsgo. |
-| Site vitrine | HTML et CSS statiques sans build, GSAP si besoin, nginx en Docker. |
+| Site vitrine | HTML et CSS statiques, sans build ni dépendance, nginx en Docker. GSAP par un `<script>` si besoin. |
+
+## JavaScript et TypeScript : Bun, jamais npm
+Bun fait tout : runtime, gestionnaire de paquets, lanceur de scripts, tests (`bun test`), vérification des types. Jamais npm, pnpm ni yarn, ni dans le dépôt, ni dans la CI, ni dans les images Docker, ni dans les docs. `bunx` remplace `npx`.
+- *Pourquoi* : un seul outil à installer et à comprendre, pour l'humain comme pour l'agent. L'installation est bien plus rapide, et la CI le sent à chaque job.
+- La version de Bun s'écrit à un seul endroit (`packageManager` du `package.json`), et la CI comme les images la lisent ou l'épinglent pareil. Pars de la dernière version, lue dans la doc officielle, pas dans ta mémoire.
+- Le lockfile texte (`bun.lock`) est commité. La CI et les images installent sans le changer (`bun install --frozen-lockfile`).
+- Un paquet tiers documente `npm install` ? Traduis en `bun add`. Seule exception : quand un registre n'accepte une publication que par son propre outil, cette seule étape de la CI l'utilise.
 
 ## Les conventions de déploiement
 - Une fusion sur `main` déploie en prod. Le code d'un build envoyé au store est sur `main`.
 - Une branche `experimentation` qui se déploie seule sur une copie isolée et anonymisée de la prod, pour tester en ligne.
-- CI sur les runners auto-hébergés, workflows découpés par chemins. Une PR reste rapide (une dizaine de minutes). La CI se traite comme un produit : on mesure sur des centaines de runs, on retire du travail (cache, doublons) avant d'ajouter des machines, et on ne desserre jamais le contrôle pour aller plus vite.
+- CI sur les runners auto-hébergés, une PR rapide (une dizaine de minutes) sans jamais desserrer la barrière : skill [`ci-cd`](../ci-cd/SKILL.md).
 - TestFlight : un groupe interne (toi), un groupe externe (tes proches), un lien public limité si besoin. Les proches testent pendant la review d'Apple.
 - Plusieurs comptes Apple (perso, société) peuvent cohabiter sur le Mac, chacun avec ses certificats.

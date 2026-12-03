@@ -8,14 +8,15 @@ description: Démarrer un nouveau site (site d'app, landing page, page statique,
 Avant tout : skill [`memory-first`](../memory-first/SKILL.md) (sujets `work.agents`, `web.create`, `copy`, `design`). Lis aussi [`pick-stack`](../pick-stack/SKILL.md).
 
 ## 1. Choisir le plus simple
-- **Statique d'abord** : du HTML et du CSS, sans build si possible. GSAP pour l'animation quand il le faut.
-- Une app web : React + Vite + Tailwind 4 + shadcn. Une API Bun + Hono + Drizzle + Postgres.
+- **Un site statique reste ultra simple** : des fichiers HTML et CSS servis tels quels. Pas de framework, pas de build, pas de `package.json`, pas de dépendance à installer. Une bibliothèque (GSAP pour l'animation) vient par un `<script>`. *Pourquoi* : rien à mettre à jour, rien qui casse, un déploiement qui copie des fichiers, et n'importe quel agent ou humain le comprend en une lecture.
+- Avant d'ajouter un outil, demande-toi : le visiteur verra-t-il la différence ? Si non, il n'entre pas.
+- Une vraie app web (des comptes, des données) : React + Vite + Tailwind 4 + shadcn, une API Bun + Hono + Drizzle + Postgres. Tout passe par Bun, jamais npm ([`pick-stack`](../pick-stack/SKILL.md)).
 - Un VPS avec Dokploy plutôt que Vercel et Supabase : moins cher, tout au même endroit.
 - Une phrase fixe souvent tout (où héberger, quoi réécrire, le domaine). Si une pièce manque, demande tout en une fois.
 
 ## 2. Le dépôt
-Pars de [`../../templates/website/`](../../templates/website/) : un `Dockerfile` nginx, une conf nginx, un `CLAUDE.md`.
-- Une branche, une PR. Une fusion sur `main` déploie en prod.
+Pars de [`../../templates/website/`](../../templates/website/) : un `Dockerfile` nginx avec son contrôle de santé, une conf nginx, un `CLAUDE.md`.
+- Une branche, une PR. Une fusion sur `main` déploie en prod ([`ci-cd`](../ci-cd/SKILL.md)).
 - Le design suit [`design-interface`](../design-interface/SKILL.md) et l'univers de l'app (son `DESIGN.md`) ou un thème fort.
 - Le texte suit [`write-copy`](../write-copy/SKILL.md), FR et EN.
 - Vérifie dans un vrai navigateur (Playwright, Chrome MCP), sur téléphone et sur ordinateur, avec des captures avant et après.
