@@ -26,6 +26,7 @@ Le texte suit [`write-copy`](../write-copy/SKILL.md), les visuels suivent [`desi
 ## Le vrai d'abord
 - **Pas d'image IA sur le compte officiel de la marque.** Si le public reproche un contenu, retire-le et remplace-le par du vrai (photos, clips de l'équipe), puis tiens la promesse faite en commentaire.
 - **L'UGC IA vit sur des comptes à part** : 2 ou 3 personas qui ressemblent à de vrais utilisateurs, chacun avec sa fiche (JSON), ses photos de référence pour garder le même visage, ses objets signature, l'étiquette IA du réseau et la mention légale. Seulement des adultes. Un journal note chaque vidéo et ses stats.
+- **Les partenaires sont toujours crédités et tagués.** Une photo qui vient d'un partenaire porte son nom sur l'image et son compte dans la légende : c'est ce qui le remercie et lui donne envie de partager. Une photo de la communauté sans partenaire n'a pas de crédit générique.
 - **La voix d'une vraie personne** (« je ») seulement avec son accord, chaque fait vérifié par elle. Jamais de faux témoignage.
 
 ## Les vidéos d'app

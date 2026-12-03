@@ -737,6 +737,15 @@
       "why": "Correction : un compte gardait ses permissions après avoir perdu le rôle qui les donnait.",
       "check": "Un test retire le dernier rôle qui donne une permission et vérifie qu'elle part, avec sa trace.",
       "source": "playbook:architecture/role-revokes-grants · skills/design-backend"
+    },
+    {
+      "key": "social/credit-partners",
+      "topic": "social",
+      "rule": "Une photo qui vient d'un partenaire porte son nom sur l'image et son compte dans la légende ; pas de crédit générique « la communauté ».",
+      "when": "quand un post réseau utilise des photos fournies par d'autres",
+      "why": "Demande : « dans le futur faut toujours citer les partenaires ; quand c'est la commu, jamais ».",
+      "check": "Chaque photo de partenaire du post a son crédit et son tag ; aucune mention « communauté ».",
+      "source": "playbook:social/credit-partners · skills/social-content"
     }
   ]
 }
