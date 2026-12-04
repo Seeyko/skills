@@ -38,7 +38,7 @@ Ce skill vaut pour tous les projets. Le `DESIGN.md` du projet donne le style (co
 ## Combien d'interface ? La friction se décide
 Avant de dessiner, écris en une phrase à quoi sert l'interface de ce produit. La quantité d'écrans, de champs et de boutons en découle. Elle ne se recopie pas d'un produit à l'autre.
 
-- **Quand le produit est une porte vers un système qui comprend** (un assistant, des agents, une mémoire), l'interface sert à deux choses : dire et voir. Le but est alors le moins de friction possible. La personne dit ce qu'elle veut comme elle le dirait à quelqu'un (voix, photo, une phrase), le système range, et l'écran montre seulement ce qui lui sert maintenant. Chaque champ à remplir est un travail qu'on lui rend alors que le système pouvait le faire.
+- **Quand le produit est une porte vers un système qui comprend** (un assistant, des agents, une mémoire), l'interface sert à deux choses : dire et voir. Le but est alors le moins de friction possible. La personne dit ce qu'elle veut comme elle le dirait à quelqu'un (voix, photo, une phrase), le système range, et l'écran montre seulement ce qui lui sert maintenant. Chaque champ à remplir est un travail qu'on lui rend alors que le système pouvait le faire. Ce que le système a compris et fait se voit, et se distingue de ce que la personne a fait elle-même : elle sait toujours qui a agi.
 - **Quand la friction protège ou engage**, on la garde, exprès. Confirmer avant un geste qu'on ne peut pas défaire, un paiement, un choix médical. Un parcours plus long quand il construit la confiance ou le plan ([`app-onboarding`](../app-onboarding/SKILL.md)). Un outil d'expert où tout voir d'un coup fait gagner du temps.
 
 Les questions à te poser :

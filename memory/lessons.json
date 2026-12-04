@@ -746,6 +746,15 @@
       "why": "Demande : « dans le futur faut toujours citer les partenaires ; quand c'est la commu, jamais ».",
       "check": "Chaque photo de partenaire du post a son crédit et son tag ; aucune mention « communauté ».",
       "source": "playbook:social/credit-partners · skills/social-content"
+    },
+    {
+      "key": "design/show-what-ai-did",
+      "topic": "design",
+      "rule": "Ce que l'assistant a compris et fait se voit à l'écran, distinct de ce que la personne a fait elle-même.",
+      "when": "quand un assistant ou un agent agit dans le produit (voix, texte, photo)",
+      "why": "Demande : voir ce qu'on dit et ce que l'IA répond, et distinguer les actions de l'IA dans l'interface.",
+      "check": "Après une phrase à l'assistant, chaque changement qu'il a fait se reconnaît comme le sien.",
+      "source": "playbook:design/show-what-ai-did · skills/design-interface"
     }
   ]
 }
