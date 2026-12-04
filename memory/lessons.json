@@ -255,7 +255,7 @@
     {
       "key": "web.create/playbook",
       "topic": "web.create",
-      "rule": "Pour un nouveau site, suis le skill new-website : statique si possible, nginx sur Dokploy, un sous-domaine changé par le CLI du registrar après un instantané de la zone, PostHog EU, une page de confidentialité.",
+      "rule": "Pour un nouveau site, suis le skill new-website : un site statique reste ultra simple (HTML et CSS servis tels quels, sans framework, sans build, sans package.json), nginx sur Dokploy avec un contrôle de santé, un sous-domaine changé par le CLI du registrar après un instantané de la zone, PostHog EU, une page de confidentialité.",
       "when": "quand on demande un site, une landing page ou une page statique",
       "why": "Simple, peu cher, tout au même endroit.",
       "check": "Le site tourne sur Dokploy et le DNS a été changé par le CLI.",
@@ -754,7 +754,77 @@
       "when": "quand un assistant ou un agent agit dans le produit (voix, texte, photo)",
       "why": "Demande : voir ce qu'on dit et ce que l'IA répond, et distinguer les actions de l'IA dans l'interface.",
       "check": "Après une phrase à l'assistant, chaque changement qu'il a fait se reconnaît comme le sien.",
-      "source": "playbook:design/show-what-ai-did · skills/design-interface"
+      "source": "playbook:design/show-what-ai-did · skills/design-interface",
+      "key": "stack/bun-only",
+      "topic": "stack",
+      "rule": "Pour JavaScript et TypeScript, utilise Bun partout : installation, scripts, tests, vérification des types, CI, images Docker, docs. Jamais npm, pnpm ni yarn ; bunx au lieu de npx. La version de Bun s'écrit à un seul endroit (packageManager), le bun.lock est commité, la CI installe avec --frozen-lockfile.",
+      "when": "quand tu crées un projet JS ou TS, ajoutes une dépendance, écris un workflow, un Dockerfile ou une doc d'installation",
+      "why": "Un seul outil à installer et à comprendre, et une installation bien plus rapide à chaque job de CI. Demande explicite de l'humain : « JAMAIS de npm, utilise TJRS bun ».",
+      "check": "grep -rn 'npm \\|npx \\|pnpm\\|yarn' hors node_modules ne trouve rien, sauf l'étape de publication sur un registre qui l'exige.",
+      "source": "playbook:stack/bun-only · skills/pick-stack"
+    },
+    {
+      "key": "ci/main-green-is-deployed",
+      "topic": "ci",
+      "rule": "Une fusion sur main déploie, par un seul chemin. « Main vert » veut dire « déployé » : juge sur le commit de tête et son déploiement, pas sur le dernier run terminé.",
+      "when": "quand tu dis que main est vert, qu'une routine veille sur main, ou qu'un déploiement tarde",
+      "why": "Des tests annulés à répétition ou un vieux run vert cachent une prod qui n'avance plus.",
+      "check": "Le SHA en prod est celui de la tête de main.",
+      "source": "playbook:ci/main-green-is-deployed · skills/ci-cd"
+    },
+    {
+      "key": "ci/never-weaken-gate",
+      "topic": "ci",
+      "rule": "N'affaiblis jamais la barrière de la CI pour aller plus vite : pas de test retiré, de seuil baissé ni de check rendu facultatif. Réorganise le travail autour (runners, découpage, cache).",
+      "when": "quand une CI est lente, qu'un rouge bloque, ou qu'on propose de sauter une étape",
+      "why": "C'est la barrière qui laisse les agents fusionner sans relecture humaine.",
+      "check": "Le diff ne retire aucun check requis ni aucun test.",
+      "source": "playbook:ci/never-weaken-gate · skills/ci-cd"
+    },
+    {
+      "key": "ci/prove-once",
+      "topic": "ci",
+      "rule": "Un même état du code se prouve une fois : une preuve rangée sous l'empreinte du contenu évite de rejouer sur main ce que la PR a prouvé ; chaque workflow se déclenche sur les chemins qu'il couvre ; de petites PR peuvent partir en lot et payer la CI une fois.",
+      "when": "quand tu écris ou accélères un workflow",
+      "why": "Le travail en double est le premier gisement de vitesse et ne coûte rien en sûreté.",
+      "check": "Une PR de doc ne lance pas les tests de bout en bout ; un arbre déjà vert sort vert en secondes.",
+      "source": "playbook:ci/prove-once · skills/ci-cd"
+    },
+    {
+      "key": "ci/finish-first",
+      "topic": "ci",
+      "rule": "Fais passer les jobs d'une PR presque verte avant ceux d'une nouvelle PR longue, et donne à main sa propre voie : une PR ne retarde jamais un déploiement.",
+      "when": "quand tu organises les runners ou les files de jobs",
+      "why": "Une PR qui attend son dernier job bloque quelqu'un ; un merge qui met une heure à partir en prod ralentit tout le monde.",
+      "check": "Le délai entre un merge et la prod ne dépend pas du nombre de PR ouvertes.",
+      "source": "playbook:ci/finish-first · skills/ci-cd"
+    },
+    {
+      "key": "ci/no-ci-on-prod",
+      "topic": "ci",
+      "rule": "Ne fais jamais tourner la CI sur la machine de prod : seul le déploiement y passe.",
+      "when": "quand tu cherches des machines pour la CI ou que la CI manque de CPU",
+      "why": "Une suite de tests qui sature le CPU ralentit les vrais utilisateurs.",
+      "check": "Aucun runner de test n'est installé sur un serveur de prod.",
+      "source": "playbook:ci/no-ci-on-prod · skills/ci-cd"
+    },
+    {
+      "key": "ci/measure-like-product",
+      "topic": "ci",
+      "rule": "Traite la CI comme un produit : mesure sur des centaines de runs où part le temps, retire du travail avant d'ajouter des machines, compare un service payant à une machine sur trois ou quatre ans. Un run qui passe de 1 min 30 à 20 s compte. Un audit planifié relit chaque semaine les runs et les nouveaux outils.",
+      "when": "avant d'accélérer une CI, d'acheter une machine ou un service de CI",
+      "why": "L'intuition se trompe presque toujours de goulot, et les outils changent chaque semaine.",
+      "check": "Le compte rendu donne médiane et pire cas avant et après, mesurés sur de vrais runs.",
+      "source": "playbook:ci/measure-like-product · skills/ci-cd"
+    },
+    {
+      "key": "ci/healthcheck",
+      "topic": "ci",
+      "rule": "Donne à chaque service un contrôle de santé, même à un site statique, et un plafond court à chaque étape d'installation de la CI.",
+      "when": "quand tu déploies un service ou écris un workflow",
+      "why": "Sans contrôle, une panne se découvre par un utilisateur ; sans plafond, un runner bloqué attend une heure.",
+      "check": "Le Dockerfile a un HEALTHCHECK ; chaque étape d'installation a un timeout de quelques minutes.",
+      "source": "playbook:ci/healthcheck · skills/ci-cd"
     }
   ]
 }
