@@ -676,6 +676,87 @@
       "source": "playbook:analytics/decide-on-real-usage · skills/product-analytics"
     },
     {
+      "key": "design/native-in-app-style",
+      "topic": "design",
+      "rule": "Le composant de la plateforme avant tout contrôle maison, mais habillé au style de l'app, jamais avec l'apparence par défaut.",
+      "when": "quand on construit un écran avec une bibliothèque de composants ou les composants du système",
+      "why": "L'humain a refusé un écran « trop générique » : chaque app a son propre style.",
+      "check": "L'écran se reconnaît à l'app sans son logo ; aucun composant maison là où la plateforme en a un.",
+      "source": "playbook:design/native-in-app-style · skills/design-interface"
+    },
+    {
+      "key": "app.onboarding/public-before-account",
+      "topic": "app.onboarding",
+      "rule": "Avant le compte, on voit la vie publique du produit (ce que font les autres), partout où elle apparaît, jamais le privé.",
+      "when": "quand on décide ce qu'un visiteur sans compte voit",
+      "why": "Correction : un visiteur qui ne voit pas l'activité des autres « n'aura pas envie » d'entrer.",
+      "check": "Un test sans compte voit l'activité publique sur chaque écran où elle apparaît, et rien de privé.",
+      "source": "playbook:app.onboarding/public-before-account · skills/app-onboarding"
+    },
+    {
+      "key": "audience/reposition-everywhere",
+      "topic": "audience",
+      "rule": "Quand la cible change, toutes les surfaces changent dans la même livraison, et on cherche les traces de l'ancienne.",
+      "when": "quand on change de cible ou de positionnement",
+      "why": "Décision de l'humain : une version qui refait tout pour la nouvelle cible plutôt qu'une sortie à moitié alignée.",
+      "check": "Une recherche des mots de l'ancienne cible ne trouve plus rien (fiche, captures, onboarding, site).",
+      "source": "playbook:audience/reposition-everywhere · skills/audience-study"
+    },
+    {
+      "key": "architecture/invisible-shared-login",
+      "topic": "architecture",
+      "rule": "Une connexion partagée entre produits porte le nom et le style du produit d'où l'on vient ; la déconnexion ferme toutes les sessions.",
+      "when": "quand plusieurs produits partagent la même connexion",
+      "why": "Correction : voir le nom du service commun à la connexion « c'est biz », et un retour arrière reconnectait après la déconnexion.",
+      "check": "Depuis chaque produit, la connexion ne montre que lui ; après la déconnexion, le retour arrière ne reconnecte pas.",
+      "source": "playbook:architecture/invisible-shared-login · skills/design-backend"
+    },
+    {
+      "key": "design/dark-mode-own-design",
+      "topic": "design",
+      "rule": "Le mode sombre se repense dans l'univers de l'app (palette, textures), jamais une inversion des couleurs.",
+      "when": "quand on ajoute ou relit un mode sombre",
+      "why": "Demande : un mode sombre « vraiment original, quitte à refaire toutes les textures ».",
+      "check": "De nuit, chaque écran garde l'univers de l'app et aucune surface claire n'écrase le reste.",
+      "source": "playbook:design/dark-mode-own-design · skills/design-interface"
+    },
+    {
+      "key": "app.release/quality-audit",
+      "topic": "app.release",
+      "rule": "Avant une version importante, auditer l'app entière contre une liste publique d'excellence iOS, puis appliquer ce qui sert la personne.",
+      "when": "avant une version importante d'une app iOS",
+      "why": "Demande : un audit complet d'après une liste d'excellence partagée, puis « applique tout ».",
+      "check": "Chaque point de la liste a un verdict (fait, sans objet, écarté avec sa raison).",
+      "source": "playbook:app.release/quality-audit · skills/new-mobile-app"
+    },
+    {
+      "key": "architecture/role-revokes-grants",
+      "topic": "architecture",
+      "rule": "Retirer un rôle retire les droits qu'il donnait, sauf si un autre rôle les donne encore.",
+      "when": "quand on conçoit des rôles et des permissions",
+      "why": "Correction : un compte gardait ses permissions après avoir perdu le rôle qui les donnait.",
+      "check": "Un test retire le dernier rôle qui donne une permission et vérifie qu'elle part, avec sa trace.",
+      "source": "playbook:architecture/role-revokes-grants · skills/design-backend"
+    },
+    {
+      "key": "social/credit-partners",
+      "topic": "social",
+      "rule": "Une photo qui vient d'un partenaire porte son nom sur l'image et son compte dans la légende ; pas de crédit générique « la communauté ».",
+      "when": "quand un post réseau utilise des photos fournies par d'autres",
+      "why": "Demande : « dans le futur faut toujours citer les partenaires ; quand c'est la commu, jamais ».",
+      "check": "Chaque photo de partenaire du post a son crédit et son tag ; aucune mention « communauté ».",
+      "source": "playbook:social/credit-partners · skills/social-content"
+    },
+    {
+      "key": "design/show-what-ai-did",
+      "topic": "design",
+      "rule": "Ce que l'assistant a compris et fait se voit à l'écran, distinct de ce que la personne a fait elle-même.",
+      "when": "quand un assistant ou un agent agit dans le produit (voix, texte, photo)",
+      "why": "Demande : voir ce qu'on dit et ce que l'IA répond, et distinguer les actions de l'IA dans l'interface.",
+      "check": "Après une phrase à l'assistant, chaque changement qu'il a fait se reconnaît comme le sien.",
+      "source": "playbook:design/show-what-ai-did · skills/design-interface"
+    },
+    {
       "key": "stack/bun-only",
       "topic": "stack",
       "rule": "Pour JavaScript et TypeScript, utilise Bun partout : installation, scripts, tests, vérification des types, CI, images Docker, docs. Jamais npm, pnpm ni yarn ; bunx au lieu de npx. La version de Bun s'écrit à un seul endroit (packageManager), le bun.lock est commité, la CI installe avec --frozen-lockfile.",

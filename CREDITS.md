@@ -17,6 +17,7 @@ Les skills tiers que ce dépôt utilise, et les créateurs dont il s'inspire. Un
 | Les gros lots de sous-agents | `workflow-authoring` | Claude Code |
 | Des PR lisibles | `things-you-should-know` | marketplace Claude |
 | La conformité App Store | une checklist d'audit avant soumission | https://github.com/mjmirza/app-store-compliance |
+| L'excellence d'une app iOS | la liste d'audit « Best in Class iOS App » | https://www.bestinclassiosapp.com |
 | Cadrer avant d'agir | les skills de Matt Pocock, dont `grill-me` (l'agent pose ses questions avant de commencer) | https://github.com/mattpocock/skills |
 | Le questionnaire d'un onboarding | `claude-skill-app-onboarding-questionnaire` | https://github.com/adamlyttleapps/claude-skill-app-onboarding-questionnaire |
 | Générer images et avatars | le MCP fal (modèles d'images, environ 0,06 $ l'image) | https://fal.ai |
