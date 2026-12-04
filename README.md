@@ -19,7 +19,8 @@ Des skills pour construire des apps mobiles et des sites avec des agents Claude.
 | [`design-interface`](skills/design-interface/SKILL.md) | Tout écran, toute animation, tout visuel |
 | [`audience-study`](skills/audience-study/SKILL.md) | Avant d'écrire pour quelqu'un : un produit, un onboarding, une fiche, un site |
 | [`design-backend`](skills/design-backend/SKILL.md) | Avant d'écrire un back-end ou une nouvelle brique : la vision, les questions, un document court, un go |
-| [`pick-stack`](skills/pick-stack/SKILL.md) | Au démarrage d'un projet, ou avant d'ajouter un service |
+| [`pick-stack`](skills/pick-stack/SKILL.md) | Au démarrage d'un projet, ou avant d'ajouter un service. Bun partout, jamais npm |
+| [`ci-cd`](skills/ci-cd/SKILL.md) | Monter, accélérer ou réparer une CI et le déploiement depuis `main` |
 | [`social-content`](skills/social-content/SKILL.md) | Les posts réseaux : slideshows, vidéos d'app, vidéos de jeu, UGC, musique, CTA, formats gagnants |
 | [`seo-content`](skills/seo-content/SKILL.md) | Un article, un comparatif, le référencement un pas par jour, les citations par les IA |
 | [`product-analytics`](skills/product-analytics/SKILL.md) | Ce qu'on trace : l'onboarding, le paywall, les abonnements, l'acquisition |

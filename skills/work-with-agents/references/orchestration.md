@@ -44,7 +44,7 @@ Les noms ci-dessous sont ceux d'aujourd'hui. Quand une nouvelle famille sort, ga
 ## Les machines
 - Une machine toujours allumée (un Mac pour iOS) fait les builds, le simulateur, App Store Connect et les runners de CI. Une session à distance y tourne en permanence, pour lui parler depuis le téléphone.
 - Les sessions cloud codent. Elles n'écrivent jamais en production : une écriture en prod passe par la machine qui a les accès, avec l'accord écrit du propriétaire.
-- Une étape d'installation de la CI a un plafond court (quelques minutes) : un runner bloqué échoue vite au lieu d'attendre une heure.
+- La CI et le déploiement suivent le skill [`ci-cd`](../../ci-cd/SKILL.md).
 - Une consigne nouvelle part à tous les agents qu'elle touche, tâches planifiées comprises : une routine qui garde l'ancien texte refait l'ancienne erreur chaque jour.
 - Tous les accès d'administration passent par un réseau privé (Tailscale ou équivalent).
 
