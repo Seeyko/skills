@@ -757,6 +757,15 @@
       "source": "playbook:design/show-what-ai-did · skills/design-interface"
     },
     {
+      "key": "design/voice-agent-like-a-person",
+      "topic": "design",
+      "rule": "Un assistant à qui on parle en continu fait ce qu'il dit au moment où il le dit, peut faire tout ce que la personne fait dans l'app, et clôt lui-même la conversation quand l'un des deux dit au revoir.",
+      "when": "quand tu conçois un assistant vocal ou un appel avec un agent dans le produit",
+      "why": "Demande : « qu'elle raccroche elle-même », « quand on dit ciao, ça raccroche pour de vrai », « qu'il ait accès à tous les tools de l'application ». La personne a les mains prises : une annonce sans le geste ou un appel qui ne se ferme pas la renvoie à l'écran.",
+      "check": "Pendant un appel, chaque « je l'ai fait » correspond à un changement déjà visible, et un « à plus » termine l'appel sans toucher l'écran.",
+      "source": "playbook:design/voice-agent-like-a-person · skills/design-interface"
+    },
+    {
       "key": "stack/bun-only",
       "topic": "stack",
       "rule": "Pour JavaScript et TypeScript, utilise Bun partout : installation, scripts, tests, vérification des types, CI, images Docker, docs. Jamais npm, pnpm ni yarn ; bunx au lieu de npx. La version de Bun s'écrit à un seul endroit (packageManager), le bun.lock est commité, la CI installe avec --frozen-lockfile.",
