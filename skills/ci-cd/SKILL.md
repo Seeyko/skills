@@ -31,6 +31,8 @@ Avant tout : skill [`memory-first`](../memory-first/SKILL.md) (sujets `ci`, `wor
 
 10. **Un audit régulier cherche les gains.** Une tâche planifiée relit les derniers runs et les nouveaux outils, et propose des améliorations mesurées. *Pourquoi* : les outils changent chaque semaine, et un gain sorti il y a quinze jours peut battre tout ce qu'on a fait.
 
+11. **Chaque test prouve une vraie fonctionnalité ou un vrai cas limite, une seule fois, sans temps mort.** Un test qui refait ce qu'un autre prouve déjà part. Un test attend l'état qu'il vérifie, jamais une durée fixe. Il prépare ses données directement, sans rejouer à chaque fois un parcours lent (une saisie, une connexion) qu'un seul test suffit à couvrir. Une PR ne lance que les tests de ce qu'elle touche. *Pourquoi* : une PR doit répondre en minutes. Couper les doublons et les attentes accélère sans rien retirer de la preuve.
+
 ## Les questions à se poser
 
 - Quel est le chemin unique vers la prod, et qui peut le court-circuiter ?
@@ -38,6 +40,7 @@ Avant tout : skill [`memory-first`](../memory-first/SKILL.md) (sujets `ci`, `wor
 - Ce job prouve-t-il quelque chose qui n'a pas déjà été prouvé pour ce même contenu ?
 - Où part vraiment le temps, mesuré sur des centaines de runs ? Attente, installation, ou tests ?
 - Ce gain retire-t-il du travail, ou desserre-t-il un contrôle ?
+- Ce test prouve-t-il une fonctionnalité ou un cas limite que rien d'autre ne prouve ? Qu'attend-il, et combien de fois rejoue-t-il le même parcours lent ?
 - Combien coûte cette machine ou ce service sur trois ans, face au temps gagné ?
 - Si ce test rougit une fois, saura-t-on pourquoi en lisant le résumé du job ?
 

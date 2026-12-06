@@ -836,6 +836,15 @@
       "why": "Sans contrôle, une panne se découvre par un utilisateur ; sans plafond, un runner bloqué attend une heure.",
       "check": "Le Dockerfile a un HEALTHCHECK ; chaque étape d'installation a un timeout de quelques minutes.",
       "source": "playbook:ci/healthcheck · skills/ci-cd"
+    },
+    {
+      "key": "ci/lean-tests",
+      "topic": "ci",
+      "rule": "Chaque test prouve une vraie fonctionnalité ou un vrai cas limite, une seule fois : pas de doublon, pas d'attente d'une durée fixe, pas de parcours lent rejoué dans chaque test, et une PR ne lance que les tests de ce qu'elle touche.",
+      "when": "quand tu écris ou relis des tests, ou quand une PR met trop longtemps à répondre",
+      "why": "Demande : « 20m c'est troooop long », « les deadtime ou les trucs en double qui ralentissent de ouf faut virer », ne garder que les vraies fonctionnalités et les vrais cas limites, cibler les tests sur l'app modifiée.",
+      "check": "Aucun test n'attend une durée fixe ni ne refait un parcours qu'un autre couvre, et la CI d'une PR répond en minutes.",
+      "source": "playbook:ci/lean-tests · skills/ci-cd"
     }
   ]
 }
