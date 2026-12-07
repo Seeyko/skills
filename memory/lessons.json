@@ -845,6 +845,33 @@
       "why": "Demande : « 20m c'est troooop long », « les deadtime ou les trucs en double qui ralentissent de ouf faut virer », ne garder que les vraies fonctionnalités et les vrais cas limites, cibler les tests sur l'app modifiée.",
       "check": "Aucun test n'attend une durée fixe ni ne refait un parcours qu'un autre couvre, et la CI d'une PR répond en minutes.",
       "source": "playbook:ci/lean-tests · skills/ci-cd"
+    },
+    {
+      "key": "analytics/investigate-before-proposing",
+      "topic": "analytics",
+      "rule": "Un chiffre dit où, pas pourquoi : avant de proposer, suis les gens un par un (parcours, session quand c'est permis, endroit du départ). Chaque proposition montre l'écran d'avant, la maquette d'après et les options, sur une page simple faite avec les vrais écrans de l'app, et rien ne se code avant l'accord.",
+      "when": "quand on te demande d'analyser l'usage, la conversion ou les départs d'un produit",
+      "why": "Correction : une analyse en chiffres seuls est « useless » ; il faut le funnel et les sessions de chaque utilisateur pour trouver ce qui l'a fait partir. Le format avant/après avec options a été validé : « c'est vraiment parfait comme proposition ». Autre correction : « je reconnaissais même pas l'app », « Pk tu lances les tests carrément ? ».",
+      "check": "Chaque proposition cite des parcours réels observés et montre un avant, un après et des options.",
+      "source": "playbook:analytics/investigate-before-proposing · skills/product-analytics"
+    },
+    {
+      "key": "work.agents/routine-quiet",
+      "topic": "work.agents",
+      "rule": "Une routine ne demande l'attention que pour du neuf : sans rien à faire ou après avoir tout réparé, elle ferme son fil, et elle ne redit pas un blocage déjà signalé.",
+      "when": "quand tu écris ou fais tourner une tâche planifiée qui rend compte dans un fil",
+      "why": "Demande : résoudre les fils des routines qui n'ont rien à signaler, et ne plus re-signaler un blocage à chaque passage. L'attention de l'humain est la ressource rare.",
+      "check": "Après un passage sans neuf, le fil de la routine est fermé et aucun message ne répète un blocage connu.",
+      "source": "playbook:work.agents/routine-quiet · skills/work-with-agents"
+    },
+    {
+      "key": "work.agents/skill-deviation",
+      "topic": "work.agents",
+      "rule": "Une proposition s'appuie sur le skill de son sujet ; si les données disent autre chose, l'agent le dit comme un écart au skill, preuve à l'appui, et le skill change si le propriétaire l'accepte.",
+      "when": "quand tu proposes un changement de produit (onboarding, paywall, texte, design) couvert par un skill",
+      "why": "Demande : appuyer chaque proposition sur les skills, et présenter un avis contraire comme un écart qui mettra le skill à jour s'il est accepté. Le savoir reste au même endroit et s'améliore.",
+      "check": "La proposition cite le skill suivi, et chaque écart est nommé avec sa preuve.",
+      "source": "playbook:work.agents/skill-deviation · skills/work-with-agents"
     }
   ]
 }

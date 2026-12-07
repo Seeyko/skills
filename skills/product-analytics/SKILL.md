@@ -20,6 +20,7 @@ Le but n'est pas un funnel « optimisé » le premier jour. C'est d'avoir les ou
 - **L'intention se mesure au clic**, pas à la fin du parcours : « je m'inscris » compte au moment où elle appuie.
 - **Un tableau de bord montre ce qui compte pour celui qui le lit**, pas tout ce qu'on sait.
 - **Un même événement suit le même chemin sur toutes les plateformes**, sinon le parcours a des trous.
+- **Un chiffre dit où, pas pourquoi.** Avant de proposer, suis les gens un par un : leur parcours, leur session quand c'est permis, l'endroit exact où ils sont partis. Chaque proposition part de ce qu'on a vu : l'écran d'avant, la maquette d'après, et les options possibles, sur une page simple faite avec les vrais écrans et le vrai style de l'app, peu de texte. Rien ne se code avant l'accord. Un tableau de chiffres sans enquête ne fait rien décider.
 
 Les tables plus bas sont un schéma de départ, qui a servi sur plusieurs produits. Les noms comptent moins que deux choses : couvrir le parcours en entier, et garder les mêmes noms d'un produit à l'autre pour comparer.
 

@@ -46,6 +46,7 @@ Les noms ci-dessous sont ceux d'aujourd'hui. Quand une nouvelle famille sort, ga
 - Les sessions cloud codent. Elles n'écrivent jamais en production : une écriture en prod passe par la machine qui a les accès, avec l'accord écrit du propriétaire.
 - La CI et le déploiement suivent le skill [`ci-cd`](../../ci-cd/SKILL.md).
 - Une consigne nouvelle part à tous les agents qu'elle touche, tâches planifiées comprises : une routine qui garde l'ancien texte refait l'ancienne erreur chaque jour.
+- Une routine ne demande l'attention que pour du neuf. Si elle n'a rien à faire, ou si elle a tout réparé seule, elle ferme son fil. Un blocage déjà signalé ne se redit pas à chaque passage.
 - Tous les accès d'administration passent par un réseau privé (Tailscale ou équivalent).
 
 ## La preuve
