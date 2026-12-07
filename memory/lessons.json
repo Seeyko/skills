@@ -872,6 +872,15 @@
       "why": "Demande : appuyer chaque proposition sur les skills, et présenter un avis contraire comme un écart qui mettra le skill à jour s'il est accepté. Le savoir reste au même endroit et s'améliore.",
       "check": "La proposition cite le skill suivi, et chaque écart est nommé avec sa preuve.",
       "source": "playbook:work.agents/skill-deviation · skills/work-with-agents"
+    },
+    {
+      "key": "work.agents/one-pr-per-workstream",
+      "topic": "work.agents",
+      "rule": "Une PR par chantier, pas une par petite étape : ce qui se relit et se livre ensemble part dans la même PR.",
+      "when": "quand tu découpes un travail en PR",
+      "why": "Demande : « Fais une seule PR non ? Pk 3 ? », puis « Oui une PR par chantier ». Plusieurs petites PR pour un même chantier multiplient les relectures, les CI et les fusions sans rien gagner.",
+      "check": "Un chantier n'a qu'une PR ouverte à la fois.",
+      "source": "playbook:work.agents/one-pr-per-workstream · skills/work-with-agents"
     }
   ]
 }

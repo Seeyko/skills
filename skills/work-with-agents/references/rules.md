@@ -22,7 +22,7 @@
 - Tout ce qui sort du projet : un e-mail, un post.
 
 ## Les PR et le code
-- Une branche dédiée, une PR par étape. Jamais de commit sur `main`.
+- Une branche dédiée, une PR par chantier (pas une par petite étape). Jamais de commit sur `main`.
 - Fusionne une petite PR quand la CI est verte et que les gros tests passent, sauf une surface sensible (voir ci-dessus). Jamais sur un rouge, même « connu ».
 - **Une fonction est livrée quand sa PR est fusionnée.** L'agent qui l'a ouverte la fusionne dès qu'elle est verte, sans la confier à un autre. Au début d'une tâche, liste les PR ouvertes : une vieille PR est fusionnée, ou fermée avec sa raison.
 - **Une version se publie par la CI de `main`** (paquet, registre, CLI, serveur MCP), jamais à la main depuis une branche ou une session : la fusion suffit à la sortir.
