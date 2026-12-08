@@ -757,6 +757,15 @@
       "source": "playbook:design/show-what-ai-did · skills/design-interface"
     },
     {
+      "key": "design/voice-agent-like-a-person",
+      "topic": "design",
+      "rule": "Un assistant à qui on parle en continu fait ce qu'il dit au moment où il le dit, peut faire tout ce que la personne fait dans l'app, et clôt lui-même la conversation quand l'un des deux dit au revoir.",
+      "when": "quand tu conçois un assistant vocal ou un appel avec un agent dans le produit",
+      "why": "Demande : « qu'elle raccroche elle-même », « quand on dit ciao, ça raccroche pour de vrai », « qu'il ait accès à tous les tools de l'application ». La personne a les mains prises : une annonce sans le geste ou un appel qui ne se ferme pas la renvoie à l'écran.",
+      "check": "Pendant un appel, chaque « je l'ai fait » correspond à un changement déjà visible, et un « à plus » termine l'appel sans toucher l'écran.",
+      "source": "playbook:design/voice-agent-like-a-person · skills/design-interface"
+    },
+    {
       "key": "stack/bun-only",
       "topic": "stack",
       "rule": "Pour JavaScript et TypeScript, utilise Bun partout : installation, scripts, tests, vérification des types, CI, images Docker, docs. Jamais npm, pnpm ni yarn ; bunx au lieu de npx. La version de Bun s'écrit à un seul endroit (packageManager), le bun.lock est commité, la CI installe avec --frozen-lockfile.",
@@ -827,6 +836,69 @@
       "why": "Sans contrôle, une panne se découvre par un utilisateur ; sans plafond, un runner bloqué attend une heure.",
       "check": "Le Dockerfile a un HEALTHCHECK ; chaque étape d'installation a un timeout de quelques minutes.",
       "source": "playbook:ci/healthcheck · skills/ci-cd"
+    },
+    {
+      "key": "ci/lean-tests",
+      "topic": "ci",
+      "rule": "Chaque test prouve une vraie fonctionnalité ou un vrai cas limite, une seule fois : pas de doublon, pas d'attente d'une durée fixe, pas de parcours lent rejoué dans chaque test, et une PR ne lance que les tests de ce qu'elle touche.",
+      "when": "quand tu écris ou relis des tests, ou quand une PR met trop longtemps à répondre",
+      "why": "Demande : « 20m c'est troooop long », « les deadtime ou les trucs en double qui ralentissent de ouf faut virer », ne garder que les vraies fonctionnalités et les vrais cas limites, cibler les tests sur l'app modifiée.",
+      "check": "Aucun test n'attend une durée fixe ni ne refait un parcours qu'un autre couvre, et la CI d'une PR répond en minutes.",
+      "source": "playbook:ci/lean-tests · skills/ci-cd"
+    },
+    {
+      "key": "analytics/investigate-before-proposing",
+      "topic": "analytics",
+      "rule": "Un chiffre dit où, pas pourquoi : avant de proposer, suis les gens un par un (parcours, session quand c'est permis, endroit du départ). Chaque proposition montre l'écran d'avant, la maquette d'après et les options, sur une page simple faite avec les vrais écrans de l'app, et rien ne se code avant l'accord.",
+      "when": "quand on te demande d'analyser l'usage, la conversion ou les départs d'un produit",
+      "why": "Correction : une analyse en chiffres seuls est « useless » ; il faut le funnel et les sessions de chaque utilisateur pour trouver ce qui l'a fait partir. Le format avant/après avec options a été validé : « c'est vraiment parfait comme proposition ». Autre correction : « je reconnaissais même pas l'app », « Pk tu lances les tests carrément ? ».",
+      "check": "Chaque proposition cite des parcours réels observés et montre un avant, un après et des options.",
+      "source": "playbook:analytics/investigate-before-proposing · skills/product-analytics"
+    },
+    {
+      "key": "work.agents/routine-quiet",
+      "topic": "work.agents",
+      "rule": "Une routine ne demande l'attention que pour du neuf : sans rien à faire ou après avoir tout réparé, elle ferme son fil, et elle ne redit pas un blocage déjà signalé.",
+      "when": "quand tu écris ou fais tourner une tâche planifiée qui rend compte dans un fil",
+      "why": "Demande : résoudre les fils des routines qui n'ont rien à signaler, et ne plus re-signaler un blocage à chaque passage. L'attention de l'humain est la ressource rare.",
+      "check": "Après un passage sans neuf, le fil de la routine est fermé et aucun message ne répète un blocage connu.",
+      "source": "playbook:work.agents/routine-quiet · skills/work-with-agents"
+    },
+    {
+      "key": "work.agents/skill-deviation",
+      "topic": "work.agents",
+      "rule": "Une proposition s'appuie sur le skill de son sujet ; si les données disent autre chose, l'agent le dit comme un écart au skill, preuve à l'appui, et le skill change si le propriétaire l'accepte.",
+      "when": "quand tu proposes un changement de produit (onboarding, paywall, texte, design) couvert par un skill",
+      "why": "Demande : appuyer chaque proposition sur les skills, et présenter un avis contraire comme un écart qui mettra le skill à jour s'il est accepté. Le savoir reste au même endroit et s'améliore.",
+      "check": "La proposition cite le skill suivi, et chaque écart est nommé avec sa preuve.",
+      "source": "playbook:work.agents/skill-deviation · skills/work-with-agents"
+    },
+    {
+      "key": "work.agents/one-pr-per-workstream",
+      "topic": "work.agents",
+      "rule": "Une PR par chantier, pas une par petite étape : ce qui se relit et se livre ensemble part dans la même PR.",
+      "when": "quand tu découpes un travail en PR",
+      "why": "Demande : « Fais une seule PR non ? Pk 3 ? », puis « Oui une PR par chantier ». Plusieurs petites PR pour un même chantier multiplient les relectures, les CI et les fusions sans rien gagner.",
+      "check": "Un chantier n'a qu'une PR ouverte à la fois.",
+      "source": "playbook:work.agents/one-pr-per-workstream · skills/work-with-agents"
+    },
+    {
+      "key": "work.agents/coordinator-proposes",
+      "topic": "work.agents",
+      "rule": "Le coordinateur d'un domaine propose lui-même le travail de ce domaine, classé par potentiel, au lieu d'attendre une consigne.",
+      "when": "quand un agent tient un domaine (croissance, contenu, qualité) dans un projet",
+      "why": "Correction : « t'as pas trouvé d'idée pour les articles ? C'est ton rôle hein ». Un domaine confié à un agent avance seulement s'il cherche et propose.",
+      "check": "Le coordinateur met de lui-même devant le propriétaire des propositions classées, sans qu'on les lui demande.",
+      "source": "playbook:work.agents/coordinator-proposes · skills/work-with-agents"
+    },
+    {
+      "key": "seo/publish-with-distribution",
+      "topic": "seo",
+      "rule": "Un article sort avec sa diffusion : les posts qui le font connaître partent en même temps que lui.",
+      "when": "quand tu publies un article de blog ou une page de contenu",
+      "why": "Demande : publier les articles en même temps que leurs posts promotionnels. Un article sans diffusion le jour de sa sortie attend que la recherche le trouve.",
+      "check": "Le jour de la publication, l'article et ses posts sont en ligne ensemble.",
+      "source": "playbook:seo/publish-with-distribution · skills/seo-content"
     }
   ]
 }

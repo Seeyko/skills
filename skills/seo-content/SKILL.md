@@ -26,6 +26,7 @@ Un gabarit de départ qui applique le principe. Change-le quand la requête dema
 
 - **Rien d'inventé, rien de provisoire.** Pas de « à confirmer » ni de fait sans source : personne ne relira chaque article.
 - Toutes les langues du produit. Chaque lien interne est vérifié.
+- **Un article sort avec sa diffusion.** Les posts qui le font connaître partent en même temps que lui, pas plus tard.
 - Avant d'écrire, liste les articles existants, brouillons compris. S'il y en a un sur la même requête, mets-le à jour.
 
 ## Se comparer à un concurrent
