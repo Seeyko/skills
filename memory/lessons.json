@@ -881,6 +881,24 @@
       "why": "Demande : « Fais une seule PR non ? Pk 3 ? », puis « Oui une PR par chantier ». Plusieurs petites PR pour un même chantier multiplient les relectures, les CI et les fusions sans rien gagner.",
       "check": "Un chantier n'a qu'une PR ouverte à la fois.",
       "source": "playbook:work.agents/one-pr-per-workstream · skills/work-with-agents"
+    },
+    {
+      "key": "work.agents/coordinator-proposes",
+      "topic": "work.agents",
+      "rule": "Le coordinateur d'un domaine propose lui-même le travail de ce domaine, classé par potentiel, au lieu d'attendre une consigne.",
+      "when": "quand un agent tient un domaine (croissance, contenu, qualité) dans un projet",
+      "why": "Correction : « t'as pas trouvé d'idée pour les articles ? C'est ton rôle hein ». Un domaine confié à un agent avance seulement s'il cherche et propose.",
+      "check": "Le coordinateur met de lui-même devant le propriétaire des propositions classées, sans qu'on les lui demande.",
+      "source": "playbook:work.agents/coordinator-proposes · skills/work-with-agents"
+    },
+    {
+      "key": "seo/publish-with-distribution",
+      "topic": "seo",
+      "rule": "Un article sort avec sa diffusion : les posts qui le font connaître partent en même temps que lui.",
+      "when": "quand tu publies un article de blog ou une page de contenu",
+      "why": "Demande : publier les articles en même temps que leurs posts promotionnels. Un article sans diffusion le jour de sa sortie attend que la recherche le trouve.",
+      "check": "Le jour de la publication, l'article et ses posts sont en ligne ensemble.",
+      "source": "playbook:seo/publish-with-distribution · skills/seo-content"
     }
   ]
 }
