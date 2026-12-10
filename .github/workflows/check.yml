@@ -1,0 +1,24 @@
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Les liens entre fichiers pointent vers un fichier qui existe
+        run: |
+          broken=0
+          while IFS= read -r f; do
+            d=$(dirname "$f")
+            while IFS= read -r l; do
+              if [ ! -e "$d/$l" ]; then
+                echo "::error file=$f::lien cassé vers $l"
+                broken=1
+              fi
+            done < <(grep -oE '\]\([^)#: ]+\)' "$f" | sed -E 's/^\]\(//; s/\)$//')
+          done < <(git ls-files '*.md')
+          exit $broken

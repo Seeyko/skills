@@ -18,7 +18,7 @@ Ce dépôt garde une façon de construire des produits avec des agents. Il est e
 - Une règle fausse est changée ou retirée, jamais gardée à côté de sa correction.
 
 ## La forme
-- Rangé comme un plugin : `skills/<nom>/SKILL.md` (et `references/` quand un détail générique est trop long pour le skill), `agents/<nom>.md`, `templates/` et `.github/`. Pas d'autre dossier.
+- Rangé comme un plugin : `skills/<nom>/SKILL.md` (et `references/` quand un détail générique est trop long pour le skill), `agents/<nom>.md`, `templates/` et `.github/` (la CI vérifie que chaque lien pointe vers un fichier qui existe). Pas d'autre dossier.
 - Minimal : un sujet vit à un seul endroit. Pas de doublon, pas de page d'index en plus du `README.md`.
 
 ## Ce dépôt reste partageable
