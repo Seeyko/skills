@@ -12,7 +12,7 @@ Les noms ci-dessous sont ceux d'aujourd'hui. Quand une nouvelle famille sort, ga
 - **Un skill garde le chemin qui marche**, pas le récit des erreurs, et des façons de ne pas se tromper plutôt que des faits écrits en dur. Il reste assez simple pour être rejoué seul.
 - **La veille fait partie du travail.** Des outils sortent chaque semaine : avant un gros chantier, cherche ce qui existe depuis le mois dernier.
 - **Opus** code, et fait les audits en parallèle (effort élevé).
-- **Sonnet** sert pour les sous-agents nombreux et répétitifs (essayer de casser une app, trier une liste).
+- **Un modèle plus petit et moins cher** (Sonnet, Haiku) sert pour les sous-agents nombreux et répétitifs (essayer de casser une app, trier une longue liste).
 
 ## Par type de tâche
 
@@ -22,7 +22,7 @@ Les noms ci-dessous sont ceux d'aujourd'hui. Quand une nouvelle famille sort, ga
 | Une étude (audience, études de cas, concurrents) | Un agent Fable dédié ([`audience-researcher`](../../../agents/audience-researcher.md) pour l'audience), qui revient avec « ce qu'on garde, ce qu'on retire, ce qu'on améliore ». |
 | Un regard neuf sur une référence (une vidéo, une app) | Deux analyses : la tienne, et un Fable qui n'a **que la matière brute**. Garde ce qui converge. |
 | Relire un texte | Deux relecteurs Fable en parallèle, un par angle : [`copy-cutter`](../../../agents/copy-cutter.md) (la grille de suppression) et [`story-reviewer`](../../../agents/story-reviewer.md) (le récit et le ressenti). L'agent principal arbitre. |
-| Une liste d'erreurs ou de bugs (analytique, issues) | Un sous-agent par erreur pour trier (vraie ou non, fermée avec un commentaire), puis un sous-agent par erreur pour corriger, le tout en workflow. |
+| Une liste d'erreurs ou de bugs (analytique, issues) | Trie la liste toi-même, en un passage (vraie ou non, fermée avec un commentaire). Un sous-agent seulement pour une erreur qui demande une vraie enquête, ou pour un correctif indépendant des autres : chaque sous-agent relit son contexte, et coûte du temps et des jetons. |
 | Plusieurs PR rouges | Un sous-agent Opus par PR pour la rendre verte. |
 | Accélérer une CI, une migration technique | Un agent par techno, puis un autre agent relit chaque branche en cherchant ce qui casse. Petites PR, chiffres avant et après. |
 | Un audit de design | Le skill `impeccable`, un agent Opus en lecture seule par écran, puis une PR présentée sans fusion. |
@@ -56,4 +56,4 @@ Des captures avant et après, une vidéo à vitesse réelle, un seul essai d'abo
 ## Garder ce qu'on apprend
 - Chaque correction devient une règle dans le skill, la règle ou le `DESIGN.md` du sujet, avec sa raison, dans la même PR.
 - Les fils d'un projet déposent leurs leçons en cours dans un fichier partagé par sujet, puis les rangent dans le skill à la fin de la PR.
-- Une mémoire MCP garde les leçons courtes (voir [`../../../memory/`](../../../memory/README.md)).
+- Une mémoire MCP garde les leçons courtes (voir [`memory-first`](../../memory-first/SKILL.md)).

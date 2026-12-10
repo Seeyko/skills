@@ -9,7 +9,7 @@ Chaque fois que tu finis un travail, présente-le pour qu'un chef de produit le 
 
 ## Le format, dans cet ordre
 1. **Un titre humain.** Il dit ce qui change pour la personne qui utilise le produit, pas comment c'est codé. « Le paywall montre la date du premier paiement », pas « feat(paywall): add TrialTimeline view ». Pas de jargon, pas de nom de fichier, pas de préfixe technique.
-2. **Une description lisible.** Trois à cinq phrases ou puces : ce qui a changé, pourquoi, ce qu'il reste à faire (ou « rien à faire »). Ce que la personne doit faire vient en premier.
+2. **Une description lisible.** Quelques phrases ou puces, qui se lisent en une minute : ce qui a changé, pourquoi, ce qu'il reste à faire (ou « rien à faire »). Ce que la personne doit faire vient en premier.
 3. **Des images.** Des captures avant et après de chaque écran touché, ou un diagramme pour un changement sans écran (architecture, flux de données, CI). Quand il y a un écran ou un flux à montrer, l'image passe avant le texte. Une vidéo à vitesse réelle pour un parcours.
 4. **Le lien vers le détail**, à la fin : la session de l'agent, un document de conception ou d'analyse. Pour un chantier technique avec des phases de conception, lie aussi ces documents. Le détail est là pour qui le veut, jamais dans le chemin.
 

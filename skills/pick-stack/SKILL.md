@@ -1,57 +1,53 @@
 ---
 name: pick-stack
-description: Choisir la stack, l'hébergement et les services d'un nouveau projet (app iOS, app iOS + web, plateforme, site), et savoir quelle machine fait quoi. À utiliser au démarrage d'un projet, avant d'ajouter un service, ou pour migrer depuis Vercel ou Supabase.
+description: Choisir la stack, l'hébergement et les services d'un nouveau projet (app iOS, app iOS + web, plateforme, site), et répartir le travail entre les machines. À utiliser au démarrage d'un projet, avant d'ajouter un service, ou pour migrer depuis une plateforme hébergée (Vercel, Supabase).
 ---
 
 # La stack
 
-Une stack de développeur solo : peu chère, auto-hébergée quand c'est simple, et que les agents savent piloter par API ou CLI. Aucun secret ici : ils vivent sur les machines (fichiers `chmod 600`) ou dans l'environnement des services.
+Une stack de développeur solo qui travaille avec des agents : peu chère, auto-hébergée quand c'est simple, et pilotable de bout en bout par API ou CLI. Un agent qui ne peut pas piloter un outil seul te le renvoie, et tu redeviens le goulot.
 
-## Les machines
+## Comment choisir
+- **Le moins de fournisseurs possible.** Chaque service en plus est un compte, une facture, une panne et une doc de plus. Une base Postgres fait souvent ce qu'on allait demander à trois services.
+- **Pilotable par un agent.** Un outil sans API ni CLI coûte un humain à chaque usage.
+- **Remplaçable.** Le code ne connaît d'un fournisseur qu'une adresse et un contrat, pour pouvoir en changer.
+- **La dernière version stable**, lue dans la doc officielle le jour du choix, pas dans ta mémoire ni dans ce skill.
+- **Aucun secret dans le dépôt** : ils vivent sur la machine qui s'en sert (un fichier lisible par elle seule) ou dans l'environnement du service.
 
-| Machine | Rôle |
-|---|---|
-| **Un Mac toujours allumé** (un Mac mini suffit) | Builds iOS, Xcode, simulateur, App Store Connect (CLI et API), runners GitHub Actions auto-hébergés, session à distance permanente, navigateur connecté. **Un seul build et un seul simulateur à la fois**, avec `nice`, quand la charge est basse. |
-| **Un SSD externe** sur le Mac | Tout ce qui est lourd : VM docker, caches (go, bun, gradle, cocoapods, swiftpm, playwright), DerivedData, worktrees, résultats de tests, médias générés. Le disque interne se remplit vite. |
-| **Un VPS avec Dokploy** | Les side-projects : API, sites statiques, page de statut, outils auto-hébergés (planification de posts, mail, wiki). Lire est libre, écrire en prod demande l'accord écrit. |
-| **Un VPS dédié à la prod** d'un projet qui compte | Son runner de déploiement non-root, ses sauvegardes sur un stockage objet. |
-| **Tailscale** | Tous les accès d'administration. |
+## Les machines, par rôle
+- **Une machine toujours allumée pour ce qui exige du matériel** : les builds iOS demandent un Mac. Elle porte aussi les runners de CI auto-hébergés et une session à distance qu'on pilote depuis le téléphone. Un seul build lourd à la fois, sinon tout ralentit.
+- **Un serveur pour les petits projets** (API, sites, outils auto-hébergés), avec une plateforme de déploiement qui fait le travail (Dokploy, par exemple). Lire y est libre ; écrire en prod demande l'accord écrit.
+- **Un serveur à part pour la prod d'un projet qui compte**, avec ses sauvegardes hors de la machine.
+- **Un réseau privé** (Tailscale ou équivalent) pour tous les accès d'administration.
 
-## Les services
-
-| Besoin | Outil |
-|---|---|
-| Hébergement | Dokploy sur un VPS (plutôt que Vercel et Supabase : moins cher, tout au même endroit) |
-| DNS, domaines | Le registrar, piloté par son CLI ou son API après un instantané de la zone, jamais à la main. Un sous-domaine par app. |
-| CDN, stockage, sécurité | Cloudflare : R2 (médias, sauvegardes), Turnstile (formulaires), AI Gateway (devant les fournisseurs d'IA), Workers AI |
-| Paiement | Stripe (Connect pour une place de marché) ; StoreKit 2 et abonnements App Store pour iOS |
-| Analytique, erreurs, drapeaux | PostHog (région EU), un projet pour toutes les apps d'un compte, aucune donnée de santé |
-| E-mails transactionnels | Resend |
-| IA | Anthropic (Claude) ; Mistral pour l'OCR, la vision, la modération et la dictée (Voxtral) ; fal pour les images (par MCP, un essai d'abord) |
-| Réseaux sociaux | Une file de posts branchée en MCP (brouillon par défaut) pour programmer ; construire en public sur X |
-| Captures et vidéos App Store | Moonjar (MCP), Playwright, Cap à 60 fps pour les vidéos d'écran |
-| App Store Connect | Le CLI `asc` de rudrank, l'API (clé `.p8` dans un fichier local), le navigateur en dernier recours |
-| La mémoire des agents | Un MCP de mémoire qui garde des leçons par sujet (voir [`../../memory/`](../../memory/README.md)) |
+## Les choix par défaut, et pourquoi
+| Besoin | Choix | Pourquoi |
+|---|---|---|
+| Hébergement | Un VPS avec une plateforme de déploiement | Moins cher qu'une plateforme hébergée, tout au même endroit |
+| DNS | Le registrar par son API, après un instantané de la zone | Un changement à la main ne se relit pas et ne se défait pas |
+| Médias, CDN, anti-robot | Cloudflare (R2, Turnstile) | Bon marché, une seule console |
+| IA | Claude, derrière une passerelle côté serveur | La clé ne quitte jamais le serveur, et on voit coûts et erreurs |
+| Analytique, erreurs, drapeaux | Un seul outil (PostHog, région UE) | Un seul endroit où un agent lit tout ([`product-analytics`](../product-analytics/SKILL.md)) |
+| Paiement | Stripe sur le web, les achats intégrés sur iOS | Ce que chaque plateforme exige ou fait le mieux |
+| E-mails transactionnels | Un service dédié (Resend, par exemple) | La délivrabilité est un métier |
+| Mémoire des agents | Un MCP de mémoire qui garde des leçons par sujet | Voir [`memory-first`](../memory-first/SKILL.md) |
 
 ## Les stacks par type de projet
-
 | Projet | Stack |
 |---|---|
-| App iOS | SwiftUI (iOS 17 au moins, iOS 26 et Liquid Glass si possible), Swift 6, XcodeGen. Une API minimale si besoin. |
-| App iOS + web | Monorepo Bun : API Hono + Drizzle + Postgres (PGlite en test), PWA Vite + React + shadcn, client iOS SwiftUI, logique partagée sur le serveur ou dans un moteur commun avec son port Swift. |
-| Plateforme web + mobile | API Go, web React + Vite + Tailwind 4 + shadcn, mobile Flutter, Postgres. Tests e2e Playwright fullstack, intégration, golden. Lint Oxlint (avec anti-slop), oxfmt, tsgo. |
-| Site vitrine | HTML et CSS statiques, sans build ni dépendance, nginx en Docker. GSAP par un `<script>` si besoin. |
+| App iOS | Le natif (SwiftUI), le projet généré depuis un fichier texte. Une API minimale seulement si besoin. |
+| App iOS + web | Un monorepo Bun : une API TypeScript (Hono, Drizzle, Postgres), un web React, le client iOS natif. La logique métier vit sur le serveur, ou dans un module partagé. |
+| Plateforme web + mobile | Une API typée, un web React, un client mobile, Postgres, et des tests de bout en bout sur la vraie pile. |
+| Site vitrine | Du HTML et du CSS statiques, sans build ([`new-website`](../new-website/SKILL.md)). |
 
 ## JavaScript et TypeScript : Bun, jamais npm
-Bun fait tout : runtime, gestionnaire de paquets, lanceur de scripts, tests (`bun test`), vérification des types. Jamais npm, pnpm ni yarn, ni dans le dépôt, ni dans la CI, ni dans les images Docker, ni dans les docs. `bunx` remplace `npx`.
-- *Pourquoi* : un seul outil à installer et à comprendre, pour l'humain comme pour l'agent. L'installation est bien plus rapide, et la CI le sent à chaque job.
-- La version de Bun s'écrit à un seul endroit (`packageManager` du `package.json`), et la CI comme les images la lisent ou l'épinglent pareil. Pars de la dernière version, lue dans la doc officielle, pas dans ta mémoire.
-- Le lockfile texte (`bun.lock`) est commité. La CI et les images installent sans le changer (`bun install --frozen-lockfile`).
-- Un paquet tiers documente `npm install` ? Traduis en `bun add`. Seule exception : quand un registre n'accepte une publication que par son propre outil, cette seule étape de la CI l'utilise.
+Bun fait tout : runtime, paquets, scripts, tests, vérification des types. On n'utilise ni npm, ni pnpm, ni yarn, nulle part (dépôt, CI, images, docs) ; `bunx` remplace `npx`.
+- *Pourquoi* : un seul outil à installer et à comprendre, pour l'humain comme pour l'agent, et une installation bien plus rapide à chaque job de CI.
+- La version de Bun s'écrit à un seul endroit (`packageManager` du `package.json`) et la CI comme les images la lisent.
+- Le lockfile texte est commité, et la CI installe sans le changer (`bun install --frozen-lockfile`).
+- Une doc tierce dit `npm install` ? Traduis en `bun add`. Seule exception : un registre qui n'accepte une publication que par son propre outil.
 
 ## Les conventions de déploiement
-- Une fusion sur `main` déploie en prod. Le code d'un build envoyé au store est sur `main`.
-- Une branche `experimentation` qui se déploie seule sur une copie isolée et anonymisée de la prod, pour tester en ligne.
-- CI sur les runners auto-hébergés, une PR rapide (une dizaine de minutes) sans jamais desserrer la barrière : skill [`ci-cd`](../ci-cd/SKILL.md).
-- TestFlight : un groupe interne (toi), un groupe externe (tes proches), un lien public limité si besoin. Les proches testent pendant la review d'Apple.
-- Plusieurs comptes Apple (perso, société) peuvent cohabiter sur le Mac, chacun avec ses certificats.
+- Une fusion sur `main` déploie en prod ([`ci-cd`](../ci-cd/SKILL.md)).
+- Une copie isolée et anonymisée de la prod pour tester en ligne, déployée depuis sa propre branche.
+- Plusieurs comptes de développeur (perso, société) peuvent cohabiter sur la même machine de build, chacun avec ses certificats.
