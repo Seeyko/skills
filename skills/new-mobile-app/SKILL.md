@@ -1,48 +1,44 @@
 ---
 name: new-mobile-app
-description: Démarrer une nouvelle app iOS, de l'idée à la première version sur l'App Store, avec un onboarding et une fiche de première classe. À utiliser pour « crée une app », « fais une app avec un onboarding », « nouvelle app mobile », ou quand on ajoute un client iOS à un projet.
+description: Démarrer une nouvelle app iOS, de l'idée à la première version sur l'App Store, avec un onboarding et une fiche soignés. À utiliser pour « crée une app », « fais une app avec un onboarding », « nouvelle app mobile », ou quand on ajoute un client iOS à un projet.
 ---
 
 # Une nouvelle app mobile
 
-Avant tout : skill [`memory-first`](../memory-first/SKILL.md) (sujets `work.agents`, `app.create`, puis celui de chaque étape). Lis aussi [`work-with-agents`](../work-with-agents/SKILL.md) et [`pick-stack`](../pick-stack/SKILL.md).
+Ce skill donne l'ordre des étapes et renvoie au skill de chacune. Lis aussi [`work-with-agents`](../work-with-agents/SKILL.md) pour la façon de travailler et [`pick-stack`](../pick-stack/SKILL.md) pour la stack. Si une mémoire MCP est branchée, lis d'abord ses leçons du sujet ([`memory-first`](../memory-first/SKILL.md)).
 
 ## 1. Décider vite
-- **Une phrase fixe tout** : l'app, le public, la stack, l'hébergement. Pose seulement les questions dont tu ne peux pas trouver la réponse, toutes ensemble, au début.
-- **Une maquette d'abord** : une page HTML jouable, essayée sur un téléphone. L'app suit la maquette exactement.
-- **Une conception courte, puis un go** ([`design-backend`](../design-backend/SKILL.md)) : le modèle de données, l'écran, le geste, les budgets de performance, les questions ouvertes. Pas de code avant le go.
-- **Pour qui ?** L'étude d'audience d'abord ([`audience-study`](../audience-study/SKILL.md)).
-- **L'interface** suit [`design-interface`](../design-interface/SKILL.md) (combien d'interface et de friction pour ce produit, le design par le modèle le plus fort), **le texte** suit [`write-copy`](../write-copy/SKILL.md).
+- **Une phrase fixe tout** : l'app, pour qui, ce qu'elle change. Pose seulement les questions dont tu ne peux pas trouver la réponse, toutes ensemble, au début.
+- **Pour qui ?** L'étude d'audience d'abord ([`audience-study`](../audience-study/SKILL.md)) : elle nourrit l'onboarding, la fiche et le site.
+- **Une maquette jouable**, essayée sur un téléphone, avant le code ([`design-interface`](../design-interface/SKILL.md)). Changer une maquette coûte une minute ; changer une app, une journée.
+- **Une conception courte, puis un go** ([`design-backend`](../design-backend/SKILL.md)) : le modèle de données, les écrans, les gestes, les budgets de performance, les questions ouvertes.
 
 ## 2. Le dépôt
 Pars de [`../../templates/mobile-app/`](../../templates/mobile-app/) : `CLAUDE.md`, `DESIGN.md`, `.claude/rules/front.md`, `SECRETS.md`.
-- SwiftUI (iOS 17 au moins, iOS 26 et Liquid Glass si possible), Swift 6, XcodeGen. Le `.xcodeproj` regénéré est commité avec le `project.yml`.
-- Une API minimale (Bun + Hono, Postgres si besoin) sur un VPS. Les clés d'IA restent sur le serveur, derrière une passerelle (Cloudflare AI Gateway).
-- PostHog EU, un projet pour toutes les apps du compte, avec une propriété `app`. Aucune donnée de santé.
-- Pas de commentaire dans le code, pas de code mort, pas de « version 2 ». Une seule branche `main` égale à la prod.
-- Les budgets : ouverture en moins de 100 ms, un geste en une frame. Mesurés par des signposts.
-- Aucun secret dans le dépôt : `SECRETS.md` nomme les variables et dit où elles vivent.
+- **Le natif de la plateforme**, dans sa version récente (sur iOS : SwiftUI). Le projet se génère depuis un fichier texte relu en PR plutôt que de vivre dans un fichier binaire que personne ne relit.
+- **Une API minimale seulement si l'app en a besoin.** Les clés d'IA et de services restent sur le serveur, jamais dans l'app : une clé embarquée se lit.
+- **Aucun secret dans le dépôt** : `SECRETS.md` nomme chaque variable et dit où elle vit.
+- **Des budgets de performance dès le départ** (l'ouverture, un geste), mesurés, pas supposés.
+- **La confidentialité se décide au début** : ce qui part dans l'analytique, ce qui n'y part jamais (santé, données personnelles).
 
 ## 3. Construire
-- Une PR par chantier. Fusion quand la CI est verte, sauf une surface sensible ([`work-with-agents`](../work-with-agents/SKILL.md), point 5).
-- Les builds iOS se font sur le Mac de build, un seul à la fois, avec `nice`, sur le disque externe. Une session cloud code à l'aveugle et passe la main au Mac.
-- Installe l'app sur un vrai iPhone dès le premier build (Wi-Fi, puis TestFlight). On la juge sur l'usage réel, l'entrée naturelle d'abord.
-- La suppression du compte et la déconnexion sont prévues dès la première conception (Apple 5.1.1(v)).
-- **L'onboarding** : skill [`app-onboarding`](../app-onboarding/SKILL.md), en entier. Il passe avant la première review.
-- **Le paywall** (app payante) : skill [`app-paywall`](../app-paywall/SKILL.md).
+- Une PR par chantier, fusionnée quand la CI est verte, sauf une surface sensible ([`work-with-agents`](../work-with-agents/SKILL.md)).
+- **Installe l'app sur un vrai téléphone dès le premier build.** Une app se juge à l'usage réel, pas au simulateur.
+- **La suppression du compte et la déconnexion** sont prévues dès la conception : le store les exige, et les ajouter tard touche tout le modèle de données.
+- **L'onboarding** : [`app-onboarding`](../app-onboarding/SKILL.md), en entier, avant la première review.
+- **Le paywall**, si l'app est payante : [`app-paywall`](../app-paywall/SKILL.md).
 
 ## 4. Sortir
-- Avant le premier envoi, relis les raisons de refus déjà vues (garde-les dans un skill `app-store-release` du projet, et ajoutes-y chaque nouveau refus).
-- Avant chaque soumission, un audit de conformité de **toutes** les apps du compte, avec une checklist publique (voir [`../../CREDITS.md`](../../CREDITS.md)) prise comme liste, pas copiée : le prix facturé le plus visible, chaque app avec son `PrivacyInfo.xcprivacy` et un lien vers la confidentialité dans l'app, une IA tierce nommée et acceptée avant le premier envoi de données (5.1.2(i)) par une seule ligne courte à la connexion, avec un lien vers la page de confidentialité qui la nomme, jamais par une alerte avant un geste ni par toute l'explication à l'écran, l'abonnement et ses conditions dans la description, qui dit qu'un achat est requis dès qu'elle en parle (2.3.2), le statut de commerçant déclaré dans l'UE.
-- Avant une version importante, un audit de qualité de l'app entière contre une liste publique d'excellence iOS (voir [`../../CREDITS.md`](../../CREDITS.md)) : accessibilité, mode sombre, widgets et raccourcis, données exportables. On applique tout ce qui sert la personne, pas une case cochée pour la liste.
-- Les étiquettes de confidentialité ne passent pas par l'API publique : `asc web privacy` les gère après une connexion web que l'humain fait une fois (Apple ID et 2FA). Elles suivent le code réel.
-- La fiche : skill [`app-store-optimization`](../app-store-optimization/SKILL.md). Les captures, l'en-tête et l'image de recherche sont prêts avant la review.
-- Tout passe par le CLI `asc` ou l'API App Store Connect, en dernier recours par le navigateur. Jamais un copier-coller pour l'humain.
-- TestFlight : un groupe interne, un groupe externe de proches. Les proches testent pendant la review. On ne casse pas une review en cours pour un petit correctif.
-- Un refus d'App Review : réponds point par point, par le CLI ou le navigateur, avec une vidéo de l'app en usage ou des captures de l'appareil demandé (iPad), et dis sur quoi tu as testé.
-- Le code d'un build envoyé au store est sur `main`. Préviens à chaque sortie.
+- **Relis les raisons de refus déjà vues** avant chaque envoi. Garde-les dans le projet (un skill ou un fichier), et ajoutes-y chaque nouveau refus : le même refus ne doit pas tomber deux fois.
+- **Un audit de conformité avant chaque soumission**, contre une checklist publique à jour ([`CREDITS.md`](../../CREDITS.md)) et les règles d'Apple lues le jour même. Il couvre notamment : le prix réellement facturé bien visible, la confidentialité déclarée qui suit le code réel, une IA tierce nommée et acceptée avant le premier envoi de données, l'abonnement décrit dans la fiche.
+- **Un audit de qualité avant une version importante** (accessibilité, mode sombre, widgets, données exportables) : on applique ce qui sert la personne, pas une case cochée.
+- **La fiche** : [`app-store-optimization`](../app-store-optimization/SKILL.md). Captures et visuels sont prêts avant la review.
+- **Tout passe par le CLI ou l'API** du store, le navigateur en dernier recours. Jamais un copier-coller pour l'humain.
+- **Des testeurs pendant la review** (un groupe interne, un groupe de proches). On ne casse pas une review en cours pour un petit correctif.
+- **Un refus se répond point par point**, avec une vidéo de l'app en usage ou les captures demandées, et la liste des appareils testés.
+- Le code d'un build envoyé au store est sur `main`. Préviens l'humain à chaque sortie.
 
 ## 5. Après la sortie
 - Les retours des testeurs se discutent, ils ne s'appliquent pas tels quels.
-- L'analytique décide de la suite de l'onboarding (le funnel écran par écran).
-- Ce que l'app t'a appris va dans le skill du sujet et dans `memory/lessons.json`, dans la même PR.
+- L'analytique décide de la suite de l'onboarding et du paywall ([`product-analytics`](../product-analytics/SKILL.md)).
+- Ce que l'app t'a appris, s'il vaut pour d'autres projets, va dans le skill du sujet ([`distill-practice`](../distill-practice/SKILL.md)). Le reste va dans la mémoire du projet.
