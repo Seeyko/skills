@@ -27,7 +27,8 @@
 - **Une fonction est livrée quand sa PR est fusionnée.** L'agent qui l'a ouverte la fusionne dès qu'elle est verte, sans la confier à un autre. Au début d'une tâche, liste les PR ouvertes : une vieille PR est fusionnée, ou fermée avec sa raison.
 - **Une version se publie par la CI de `main`** (paquet, registre, CLI, serveur MCP), jamais à la main depuis une branche ou une session : la fusion suffit à la sortir.
 - Le code d'un build envoyé au store est sur `main`.
-- **Pas de commentaires dans le code** : un nom clair, une petite fonction, un test.
+- **Pas de commentaires dans le code** : un nom clair, une petite fonction, un test. Ce qu'un commentaire voulait dire va dans un test, un nom ou une règle du harnais.
+- **Pas de documentation à côté du harnais.** Ce que les agents doivent savoir va directement dans le `CLAUDE.md`, une règle ou un skill, à un seul endroit. Une doc séparée n'est pas lue, puis devient fausse.
 - **Des tests qui prouvent** : e2e fullstack (build de prod, API, vraie base), intégration, golden. Pas de test unitaire : des milliers de tests verts sur un faux service ont caché des dizaines de vrais défauts, que les premiers vrais e2e ont trouvés.
 - **Jamais d'id séquentiel dans une URL** qu'une personne peut voir ou partager : un slug pour un contenu public, un pseudo pour une personne, un identifiant aléatoire pour le reste. Un id qui se devine laisse parcourir et compter tout le site. Un identifiant mal formé répond comme un objet inconnu.
 - **Le dépôt garde le code, les skills et les images que l'app embarque.** Les rendus, essais et visuels de posts vivent hors du dépôt.
