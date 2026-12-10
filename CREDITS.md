@@ -11,7 +11,7 @@ Les skills tiers que ce dépôt utilise, et les créateurs dont il s'inspire. Un
 | SwiftUI | `swiftui-expert-skill` | le dépôt de skills d'Antoine van der Lee |
 | Garder le goût du propriétaire | `learn-taste`, et le format `DESIGN.md` | https://github.com/google-labs-code/design.md |
 | Un lint « anti-slop » | `install-anti-slop` (plugin Oxlint) | `dmmulroy/anti-slop` |
-| Expliquer une architecture | `pstack` de poteto, pas un homonyme | poteto |
+| Expliquer une architecture, du code sans commentaire | `pstack` de poteto (dont `no-comment`), pas un homonyme | poteto |
 | SEO et citations par les IA | `seo-audit`, `ai-seo`, `programmatic-seo`, `blitz-seo`, `blog-refresher`, `seo-title-optimization`, `seo-autopilot` (un pas de SEO par jour) | Corey Haines, Illyism/seo-skills |
 | Sécurité | `cloudflare-security-audit`, un audit hebdomadaire | cloudflare/security-audit-skill, trailofbits |
 | Les gros lots de sous-agents | `workflow-authoring` | Claude Code |

@@ -3,7 +3,7 @@
 <Une phrase : ce que fait l'app, pour qui, payante ou non.> FR + EN. Bundle `<app.nom.ios>`, équipe `<team id>`. Dépôt privé `<owner/repo>`.
 
 ## Avant toute tâche
-- Si une mémoire MCP est branchée, lis ses leçons `work.agents`, `copy`, `design`, `app.create` et celles du sujet de la tâche (`app.onboarding`, `app.paywall`, `app.aso`, `app.store-release`).
+- Si une mémoire MCP est branchée, lis ses leçons sur la façon de travailler, le texte, le design et le sujet de la tâche.
 
 ## Le dépôt
 
@@ -21,6 +21,7 @@
 - **Une PR par chantier**, merge quand la CI est verte, sauf une PR qui touche la sécurité, le paiement, une migration, la CI ou le contrat d'API : elle attend l'accord écrit. Le code d'un build envoyé au store est sur `main`.
 - **Présente chaque travail fini** pour un non-technique : un titre humain, une description courte, des captures ou un diagramme, puis le lien vers le détail (skill `present-work`).
 - **Pas de commentaire dans le code, pas de code mort.**
+- **Pas de documentation à côté du harnais** : ce que les agents doivent savoir va dans ce fichier, une règle de `.claude/rules/` ou un skill, à un seul endroit.
 - **Bun, jamais npm** : `bun install`, `bun run`, `bunx`, `bun test`, partout (dépôt, CI, Docker, docs).
 - **Outils** : le CLI `asc` pour App Store Connect, le MCP Moonjar pour les captures, PostHog EU.
 

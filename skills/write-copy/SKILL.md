@@ -5,7 +5,7 @@ description: Écrire ou relire tout texte qu'une personne lira (écran d'app, bo
 
 # Écrire le texte
 
-Ce skill vaut pour tous les projets et tous les écrans. Le skill de wording du projet, s'il existe, gagne sur le ton. Un exemple complet (une app de santé) est dans [`references/example-health-app.md`](references/example-health-app.md).
+Ce skill vaut pour tous les projets et tous les écrans. Le skill de wording du projet, s'il existe, gagne sur le ton.
 
 ## Les outils
 Passe chaque texte par :
@@ -31,7 +31,7 @@ Ce qui survit : une vraie conséquence au moment du choix, un fait invisible (co
 - Un écran porte **un titre** et, seulement si c'est indispensable, **une ligne courte**.
 - Le détail existe, mais derrière un tap.
 - Une consigne tient en quelques mots, à l'impératif, comme la dirait la personne du métier.
-- Un bouton dit l'action et, s'il le faut, la durée : « Ma séance · 7 min ».
+- Un bouton dit l'action et, s'il le faut, la durée : « Lancer l'entraînement · 10 min ».
 - **Les mots de la personne, pas les tiens.** Ne suppose jamais qu'elle connaît ton vocabulaire. Une image de l'univers de l'app se dit en clair la première fois.
 - Dis pourquoi, en une phrase.
 - Des phrases de 20 mots au plus, à l'actif, au présent. Le tutoiement, sauf si le projet en a décidé autrement. Relis à voix haute.
