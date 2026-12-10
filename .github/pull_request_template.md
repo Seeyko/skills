@@ -6,5 +6,5 @@
 
 ## Vérifié
 
-- [ ] `python3 scripts/check-lessons.py` passe
+- [ ] Les exemples sont inventés : aucun vrai texte, écran, prix ou chiffre d'une app
 - [ ] Rien de personnel ni de secret
