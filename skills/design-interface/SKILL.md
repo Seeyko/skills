@@ -24,7 +24,9 @@ Ce skill vaut pour tous les projets. Le `DESIGN.md` du projet donne le style (co
 9. **Un univers qu'on reconnaît d'un coup d'œil**, plutôt que le style par défaut d'une bibliothèque. Les icônes et mascottes de l'auteur ne se redessinent pas sans qu'il le demande. Le mode sombre se repense dans cet univers, ce n'est pas une inversion des couleurs.
 10. **La même chose a le même visage partout**, à l'écran comme dans le code : un seul composant par type de contenu.
 11. **Le contenu avant les contrôles.** Si les boutons cachent l'image, il y en a trop.
-12. **Ça se juge sur le vrai rendu.** L'agent regarde l'écran qui tourne et recommence jusqu'à ce que ce soit beau, pas jusqu'à ce que la liste soit cochée. Un rendu correct mais générique est refusé.
+12. **Le texte se lit du premier coup.** Rien ne transparaît derrière lui. Une police décorative se garde pour peu d'endroits, et on vérifie qu'elle a toutes les lettres de la langue (les accents compris). Trop d'effets de titre font générique.
+13. **Un contrôle a l'air de ce qu'il fait.** Un sélecteur ressemble à un menu (une icône, un chevron), pas à un champ où l'on tape. Si la personne se demande ce que c'est, le dessin a échoué.
+14. **Ça se juge sur le vrai rendu.** L'agent regarde l'écran qui tourne et recommence jusqu'à ce que ce soit beau, pas jusqu'à ce que la liste soit cochée. Un rendu correct mais générique est refusé.
 
 ## Combien d'interface ? La friction se décide
 Avant de dessiner, écris en une phrase à quoi sert l'interface de ce produit. Le nombre d'écrans, de champs et de boutons en découle.
