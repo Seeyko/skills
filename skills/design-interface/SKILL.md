@@ -14,7 +14,7 @@ Ce skill vaut pour tous les projets. Le `DESIGN.md` du projet donne le style (co
 
 ## Les principes
 1. **L'écran se comprend seul.** S'il faut une phrase pour l'expliquer, on corrige le dessin, la couleur ou le geste, pas la phrase.
-2. **Une seule chose mise en avant par écran, un seul bouton principal.** Le reste se fond dans le fond.
+2. **Une seule chose mise en avant par écran, un seul bouton principal.** Le reste se fond dans le fond. Ce bouton se voit sans défiler, sur un petit téléphone comme sur un ordinateur ordinaire : un écran tient dans la fenêtre, ou défile proprement.
 3. **Peu de cartes, pas de bordures.** Le texte se pose sur le fond. Une carte n'existe que si elle regroupe vraiment quelque chose.
 4. **L'écran ne saute pas.** Dans un parcours, le bouton reste en place et seul le contenu change, sur place, par un fondu. Rien ne glisse sur le côté sans raison.
 5. **Montre au lieu d'expliquer.** Une barre qui se remplit remplace « ton programme se prépare ». Une couleur distingue deux zones mieux qu'une étiquette.
