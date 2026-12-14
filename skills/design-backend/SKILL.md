@@ -33,6 +33,8 @@ Si le code, une règle ou une spec contredit la vision ou l'architecture, on s'a
 - Tout ce qui est fait se rattache-t-il à une vraie personne ? Pas de jeton personnel partagé : on doit savoir qui a fait quoi.
 - Y a-t-il un seul chemin d'écriture, avec ses droits, sa trace et son annulation ?
 - Quand on retire un rôle, les droits qu'il donnait partent-ils avec lui ? Ils ne restent que si un autre rôle les donne encore.
+- Quand on bannit un compte, tout son accès s'arrête-t-il, y compris le renouvellement de sa session et les applis branchées sur lui ? Il revient quand le ban est levé.
+- Ce que publient les gens part-il tout de suite ? Une validation avant publication ne tient pas quand le volume monte, et l'auteur croit que ça ne marche pas. On publie, puis on modère après : signalement, filtre qui masque, revue humaine. L'auteur est prévenu et peut demander un réexamen.
 - Que lit l'app : une vue déjà calculée, ou des tables qu'elle assemble ?
 - Que voit la personne hors ligne, et que devient son geste ?
 - Plusieurs produits partagent-ils une connexion ? La personne ne doit pas le voir : la connexion porte le nom et le style du produit d'où elle vient, et la déconnexion ferme toutes les sessions.
