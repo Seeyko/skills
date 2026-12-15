@@ -15,7 +15,7 @@ Un gabarit de départ qui applique le principe. Change-le quand la requête dema
 
 | # | Bloc | Contenu |
 |---|---|---|
-| 1 | Le titre | Les mots de la requête, 60 caractères au plus, l'année si le contenu vieillit |
+| 1 | Le titre | Les mots de la requête, et sa réponse si c'est une question. 60 caractères au plus, l'année si le contenu vieillit |
 | 2 | Le chapeau | 40 à 60 mots : la réponse directe, avec le nom du premier choix. Pas d'introduction |
 | 3 | L'essentiel | 3 à 5 puces. Chacune tient seule et porte un fait, si possible un chiffre |
 | 4 | Réponses rapides | 3 à 5 questions que les gens tapent vraiment, chacune avec sa réponse en 1 à 3 phrases |

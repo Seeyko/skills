@@ -34,7 +34,8 @@ Les tables plus bas sont un schéma de départ, qui a servi sur plusieurs produi
 7. **La mesure ne coûte rien à l'app.** L'outil se charge après la première image, n'attend jamais et ne fait jamais planter : un envoi raté se perd en silence.
 8. **L'équipe ne se mesure pas.** Les comptes internes et le back-office sortent des chiffres.
 9. **Pas d'enregistrement de session** quand l'écran montre la vie des gens.
-10. **Un réglage coupe les statistiques**, et « Effacer mes données » remet l'identifiant à zéro. La page de confidentialité dit exactement ce qui part.
+10. **Ce que l'outil mesure déjà ne se refait pas.** Avant d'ajouter un événement sur mesure, regarde ce que l'outil capte tout seul (les clics, les liens sortants, les pages vues). Un événement maison est du code à tenir et un nom de plus à comprendre.
+11. **Un réglage coupe les statistiques**, et « Effacer mes données » remet l'identifiant à zéro. La page de confidentialité dit exactement ce qui part.
 
 ## L'onboarding
 

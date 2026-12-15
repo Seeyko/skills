@@ -33,6 +33,8 @@ Si le code, une règle ou une spec contredit la vision ou l'architecture, on s'a
 - Tout ce qui est fait se rattache-t-il à une vraie personne ? Pas de jeton personnel partagé : on doit savoir qui a fait quoi.
 - Y a-t-il un seul chemin d'écriture, avec ses droits, sa trace et son annulation ?
 - Quand on retire un rôle, les droits qu'il donnait partent-ils avec lui ? Ils ne restent que si un autre rôle les donne encore.
+- Quand on bannit un compte, tout son accès s'arrête-t-il, y compris le renouvellement de sa session et les applis branchées sur lui ? Il revient quand le ban est levé.
+- Ce que publient les gens part-il tout de suite ? Une validation avant publication ne tient pas quand le volume monte, et l'auteur croit que ça ne marche pas. On publie, puis on modère après : signalement, filtre qui masque, revue humaine. L'auteur est prévenu et peut demander un réexamen.
 - Que lit l'app : une vue déjà calculée, ou des tables qu'elle assemble ?
 - Que voit la personne hors ligne, et que devient son geste ?
 - Plusieurs produits partagent-ils une connexion ? La personne ne doit pas le voir : la connexion porte le nom et le style du produit d'où elle vient, et la déconnexion ferme toutes les sessions.
@@ -40,6 +42,7 @@ Si le code, une règle ou une spec contredit la vision ou l'architecture, on s'a
 
 **L'IA**
 - Le chemin d'un geste appelle-t-il un modèle ? Il ne devrait jamais : on répond tout de suite, le résultat arrive après.
+- Un assistant doit juger une situation humaine (une conversation qui se termine, une demande floue) : décide-t-il lui-même, avec un outil prévu pour ce geste, ou une règle codée tranche-t-elle à sa place ? Une règle en dur casse au premier cas imprévu. On donne un outil par geste et des repères, pas un script.
 - Quand le système ne sait pas, que montre-t-il ? « Inconnu », avec l'âge de la donnée. Jamais une valeur inventée.
 - Une même exécution a-t-elle à la fois des données privées, du contenu qui vient d'ailleurs et une sortie vers l'extérieur ? Jamais les trois ensemble.
 - Quelles actions demandent un « oui » humain ? Tout ce qui efface, partage, envoie, ou dont un argument vient d'une donnée non fiable.
