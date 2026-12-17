@@ -58,6 +58,8 @@ Promets fort ce qu'elle vivra dans le produit (un ressenti, un accompagnement, u
 
 Un bouton ne promet que ce que l'écran suivant donne.
 
+Un texte ne dit que ce que le produit sait. Il nomme le fait connu (« rouvre le 3 mars »), jamais une cause qu'il suppose (« en travaux ») : une raison inventée est fausse une fois sur deux, et la personne le voit.
+
 ## Avant de livrer
 - [ ] Chaque écran a passé la règle des 75 % et l'échelle de suppression.
 - [ ] Aucun texte n'en répète un autre, et les titres se lisent comme une histoire.
