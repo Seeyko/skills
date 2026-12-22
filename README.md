@@ -23,6 +23,7 @@ Chaque skill donne un principe, sa raison et les questions à se poser. Les exem
 | [`pick-stack`](skills/pick-stack/SKILL.md) | Au démarrage d'un projet, ou avant d'ajouter un service |
 | [`ci-cd`](skills/ci-cd/SKILL.md) | Monter, accélérer ou réparer une CI et le déploiement depuis `main` |
 | [`social-content`](skills/social-content/SKILL.md) | Les posts réseaux |
+| [`launch-video`](skills/launch-video/SKILL.md) | Une vidéo de lancement ou de présentation : accroche, rythme, musique, bruitages |
 | [`seo-content`](skills/seo-content/SKILL.md) | Un article, un comparatif, le référencement, les citations par les IA |
 | [`product-analytics`](skills/product-analytics/SKILL.md) | Ce qu'on mesure, et comment on décide avec |
 | [`beta-by-sharing`](skills/beta-by-sharing/SKILL.md) | Une fonction nouvelle sort en bêta et se diffuse par le partage |

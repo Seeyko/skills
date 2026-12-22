@@ -47,3 +47,4 @@ Les skills tiers que ce dépôt utilise, et les créateurs dont il s'inspire. Un
 | Le dessin animé fait main (Cuphead) | L'âme d'une mascotte qui bouge : image par image, jamais un pantin vectoriel articulé. |
 | Le guide « How we write » du NHS | Une charte d'écriture simple et humaine. |
 | Le guide « distribution-101 » | Une base pour un plan de distribution. |
+| Les vidéos de lancement de **GetHookd**, **Prime Intellect**, **Base44** et **OpenAI** (Live Video) | Le silence juste avant le choc, un élément fixe pendant que tout change autour, la batterie qui disparaît, les raccords par la forme. |

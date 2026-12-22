@@ -5,7 +5,7 @@ description: Produire les posts réseaux d'un produit (carrousels, vidéos de d�
 
 # Le contenu réseaux
 
-Le texte suit [`write-copy`](../write-copy/SKILL.md), les visuels suivent [`design-interface`](../design-interface/SKILL.md).
+Le texte suit [`write-copy`](../write-copy/SKILL.md), les visuels suivent [`design-interface`](../design-interface/SKILL.md). Une vidéo de lancement ou de présentation suit [`launch-video`](../launch-video/SKILL.md).
 
 ## Le but
 Des posts que les gens arrêtent de faire défiler, qui parlent comme le réseau, et qui finissent par une action. On ne devine pas ce qui marche : on publie beaucoup, on mesure, on garde ce qui gagne.
