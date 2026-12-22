@@ -47,3 +47,6 @@ Les skills tiers que ce dépôt utilise, et les créateurs dont il s'inspire. Un
 | Le dessin animé fait main (Cuphead) | L'âme d'une mascotte qui bouge : image par image, jamais un pantin vectoriel articulé. |
 | Le guide « How we write » du NHS | Une charte d'écriture simple et humaine. |
 | Le guide « distribution-101 » | Une base pour un plan de distribution. |
+| **Salman Ansari** (X @framesbysalman), et les vidéos de lancement de Content Rewards, ViewMint, Base44, GetHookd, Sterling Labs, Prime Intellect et OpenAI | Le décorticage plan par plan d'une vidéo de lancement, et ce qu'elles ont en commun (`launch-video`). Les liens sont dans `skills/launch-video/references/examples.md`. |
+| **Ableton**, « Learn How to Make High-Impact Sounds for Movies and Trailers », et **Krotos**, sur le son des bandes-annonces | Les couches d'un impact, d'une montée, d'un souffle, et le contraste avec le silence. |
+| **W3C**, WCAG 2.3.1 | La règle des trois flashs par seconde. |

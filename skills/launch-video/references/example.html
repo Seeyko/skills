@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><script src="times.js"></script><script src="engine.js"></script><script>
+// Exemple inventé : « Midi », une app qui choisit où l'équipe déjeune. 16 s, 120 à la minute : un temps = 15 images, une mesure = 2 s.
+// Il montre comment brancher le moteur. L'idée, les plans et les textes d'un vrai film sont à écrire.
+const INK = '#16130f', CREAM = '#f3ecdf', RED = '#e2401b', CX = 960, CY = 540;
+const ROUNDS = ['assiette', 'tomate', 'pièce', 'horloge', 'pizza', 'œuf', 'roue', 'bol'];
+const disc = (r, c, x = 0, y = 0) => { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = c; ctx.fill(); };
+// Huit objets ronds, toujours à la même place et à la même taille : c'est ce qui rend la rafale lisible.
+function round(k, r, turn = 0) { scoped(() => {
+  ctx.scale(r / 100, r / 100); ctx.rotate(turn); const n = ROUNDS[k % 8];
+  if (n === 'assiette') { disc(100, '#ded5c4'); disc(98, '#fbf8f1'); disc(68, '#e9e2d4'); disc(66, '#f7f3ea'); }
+  if (n === 'tomate') { disc(100, '#c9331a'); disc(86, '#e8593a'); for (let i = 0; i < 5; i++) { ctx.save(); ctx.rotate(i / 5 * TAU); ctx.fillStyle = '#b52a12'; ctx.beginPath(); ctx.ellipse(48, 0, 27, 17, 0, 0, TAU); ctx.fill(); for (let j = 0; j < 5; j++) disc(4, '#f6cf7a', 34 + j * 7, (j % 2 - .5) * 14); ctx.restore(); } }
+  if (n === 'pièce') { disc(100, '#a87a1e'); disc(94, '#e0b04a'); disc(76, '#c9962f'); disc(73, '#e7bd5e'); for (let i = 0; i < 60; i++) { ctx.save(); ctx.rotate(i / 60 * TAU); ctx.fillStyle = '#a87a1e'; ctx.fillRect(82, -1, 8, 2); ctx.restore(); } }
+  if (n === 'horloge') clock(11 / 12, 0);
+  if (n === 'pizza') { disc(100, '#b9732c'); disc(88, '#efc35c'); for (let i = 0; i < 9; i++) disc(13, '#c43a1e', Math.cos(i * 2.4) * (22 + i * 6), Math.sin(i * 2.4) * (22 + i * 6)); ctx.strokeStyle = '#9b5b1c'; ctx.lineWidth = 2; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(100 * Math.cos(i * TAU / 8), 100 * Math.sin(i * TAU / 8)); ctx.lineTo(-100 * Math.cos(i * TAU / 8), -100 * Math.sin(i * TAU / 8)); ctx.stroke(); } }
+  if (n === 'œuf') { disc(100, '#e8dfcd'); disc(97, '#fffdf6'); disc(44, '#eea51f', 6, -4); disc(12, '#f8cf72', -8, -20); }
+  if (n === 'roue') { disc(100, '#24211d'); disc(82, '#cfc6b6'); disc(76, '#8f877a'); ctx.strokeStyle = '#e8e0d2'; ctx.lineWidth = 2.5; for (let i = 0; i < 18; i++) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(77 * Math.cos(i / 18 * TAU), 77 * Math.sin(i / 18 * TAU)); ctx.stroke(); } disc(11, '#24211d'); }
+  if (n === 'bol') { disc(100, '#29506b'); disc(90, '#e9d9b0'); ctx.clip(); for (let i = 0; i < 24; i++) { ctx.strokeStyle = '#c9a865'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(-150 + i * 10, 0, 62, -1.4, 1.4); ctx.stroke(); } disc(17, '#5b8a3a', 38, -32); disc(13, '#c43a1e', -36, 34); }
+}); }
+function clock(hours, sec, face = '#fbf8f1') { disc(100, '#16130f'); disc(94, face); for (let i = 0; i < 60; i++) { ctx.save(); ctx.rotate(i / 60 * TAU); ctx.fillStyle = INK; ctx.fillRect(i % 5 ? 85 : 76, i % 5 ? -.6 : -1.6, i % 5 ? 4 : 13, i % 5 ? 1.2 : 3.2); ctx.restore(); }
+  const needle = (a, l, w, c) => { ctx.save(); ctx.rotate(a * TAU - TAU / 4); ctx.fillStyle = c; ctx.fillRect(-14, -w / 2, l + 14, w); ctx.restore(); }; needle(hours, 46, 6, INK); needle(hours * 12 % 1, 70, 4, INK); needle(sec / 60, 78, 1.6, RED); disc(4.5, RED); }
+const tick = t => Math.floor(t) + spring(t % 1, 7, .45);   // l'aiguille saute et rebondit
+const LEN = accel(...T.burst), BURST = LEN.reduce((a, b) => a + b) / 30;   // 22 plans, de 12 images à 2
+const PAL = ['#6c2f1d', '#3d5a34', '#294660', '#7a5a1c', '#5a2b45', '#2f5552', '#7d3a1a', '#44406a'];   // des fonds de même luminosité : la rafale ne clignote pas
+
+function app(t) { ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
+  scoped(() => { ctx.translate(330, 250); ctx.beginPath(); ctx.roundRect(0, 0, 1260, 580, 44); ctx.shadowColor = 'rgba(60,30,10,.22)'; ctx.shadowBlur = 70; ctx.shadowOffsetY = 26; ctx.fillStyle = '#fffdf8'; ctx.fill(); });
+  scoped(() => { ctx.translate(650, 540); round(7, 205, t * .12); });
+  text('Le bol du port', 960, 470, 76, { align: 'left', color: INK, weight: 600 }); text('4 min à pied, une table pour six', 962, 536, 36, { align: 'left', color: '#7a7063', track: 0 });
+  const down = press(t, 1.5); scoped(() => { ctx.translate(1140, 670); ctx.scale(1 - .05 * down, 1 - .05 * down); ctx.fillStyle = t > 1.5 ? '#2f7a45' : RED; ctx.beginPath(); ctx.roundRect(-180, -52, 360, 104, 52); ctx.fill(); text(t > 1.5 ? 'On y va' : 'On vote ?', 0, 15, 44, { color: '#fff', weight: 600 }); });
+  const [x, y] = hand(t, [[.35, 1700, 1000], [1.35, 1190, 690], [1.8, 1192, 694]]); cursor(x, y, down, 1.5);
+}
+film({ fps: 30, duration: 16, font: 'Inter', bg: INK, blur: [[7.4, 7.5, 6], [11.75, 12.35, 10]],
+  shots: [
+    { at: 0, draw(t) { const z = lerp(3.4, 3.0, ease.soft(t / 4)); scoped(() => { ctx.translate(CX, CY + 640); ctx.scale(z * 3, z * 3); clock(719 / 720, 56 + tick(t), '#e9e0cf'); }); fx.vignette(.75); fx.grain(.12, t * 30 | 0);
+      ctx.fillStyle = 'rgba(22,19,15,.86)'; ctx.fillRect(0, 0, W, H); if (t < 2) words('Il est *11 h 59.*', t, CX, CY + 18, 64, { t0: .25, step: .16, color: CREAM, em: { color: '#ff7a55' } }); else words('Et personne ne sait *où manger.*', t, CX, CY + 18, 64, { t0: 2, step: .13, color: CREAM, em: { color: '#ff7a55' } }); } },
+    { at: T.burstAt, draw(t) { if (t >= BURST) { ctx.translate(CX, CY); ctx.scale(3.1, 3.1); clock(719 / 720 + ease.out(seg(t, 3.6, 3.7)) / 720, 60); return; }
+      const [k, p] = burst(t, 0, LEN); ctx.fillStyle = PAL[k % 8]; ctx.fillRect(0, 0, W, H); scoped(() => { ctx.translate(CX, CY); round(k * 3, 310 * (1.04 - .04 * p), k * .3); }); const g = seg(t, BURST * .5, BURST); if (k % 3 === 2) fx.blocks(.5 * g, k); fx.zoomBlur(.25 * g * g); fx.grain(.1, k); } },
+    { at: T.drop, draw(t) { ctx.fillStyle = RED; ctx.fillRect(0, 0, W, H); shake(t, 0, 26, .4); const s = 1 + .5 * (1 - ease.out(t / .5)) + t * .015, name = () => { ctx.translate(CX, CY); ctx.scale(s, s); text('Midi', 0, 190, 620, { weight: 700, track: -.05, color: CREAM }); };
+      mask(name, () => { ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H); for (let i = 0; i < 28; i++) scoped(() => { ctx.translate(120 + i % 7 * 285, 130 + (i / 7 | 0) * 265 - t * 60); round(i * 5 + 1, 118, t * .3 + i); }); }); sweep(name, seg(t, .5, 1.3)); fx.flash(.8 * (1 - ease.out(t / .25)), '#fff1de'); fx.grain(.07, t * 30 | 0); } },
+    { at: T.app, draw(t) { const z = lerp(1.35, 1, ease.out(t / .7)) + .02 * t; camera(CX, CY, z); app(t); screen(); fx.gradientMap(['#1a0633', '#b3123f', '#ff7a1a', '#fff3b0'], 1 - ease.inOut(seg(t, .08, .45))); fx.whip(1500 * ease.in(seg(t, 1.75, 2))); } },
+    { at: T.wall, draw(t) { const z = lerp(3.4, .92, ease.out(t / 1.5)); ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H); camera(CX, CY, z, .02 * (1 - ease.out(t / 1.5))); for (let y = -3; y <= 3; y++) for (let x = -5; x <= 5; x++) scoped(() => { ctx.globalAlpha = 1 - .84 * seg(t, .2, .7); ctx.translate(CX + x * 235, CY + y * 235); round(Math.abs(x * 3 + y * 5), 100, x + t * .2); }); screen(); fx.whip(1200 * (1 - ease.out(t / .35)));
+      if (t > .5) { text(String(Math.round(count(t, .5, 1.4, 1, 77))), CX, CY + 80, 330, { weight: 700, color: CREAM, track: -.05 }); words('assiettes, une seule table', t, CX, CY + 190, 54, { t0: .9, step: .1, color: CREAM }); } fx.vignette(.5); fx.grain(.08, t * 30 | 0); } },
+    { at: T.logo, draw(t) { ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H); const s = ease.out(t / .45); scoped(() => { ctx.translate(CX, CY - 90); ctx.scale(1.5 * (1.25 - .25 * s), 1.5 * (1.25 - .25 * s)); clock(0, 0, RED); }); text('Midi', CX, CY + 175, 120, { weight: 700, color: INK, track: -.04, alpha: s }); if (t > .9) words('Décidé avant d’avoir faim.', t, CX, CY + 262, 42, { t0: .95, step: .09, color: '#7a7063' }); } },
+  ] });
+</script>
