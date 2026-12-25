@@ -14,7 +14,7 @@ Ce skill vaut pour tous les projets. Le `DESIGN.md` du projet donne le style (co
 
 ## Les principes
 1. **L'écran se comprend seul.** S'il faut une phrase pour l'expliquer, on corrige le dessin, la couleur ou le geste, pas la phrase.
-2. **Une seule chose mise en avant par écran, un seul bouton principal.** Le reste se fond dans le fond. Ce bouton se voit sans défiler, sur un petit téléphone comme sur un ordinateur ordinaire : un écran tient dans la fenêtre, ou défile proprement.
+2. **Une seule chose mise en avant par écran, un seul bouton principal.** Le reste se fond dans le fond. Ce bouton se voit sans défiler, sur un petit téléphone comme sur un ordinateur ordinaire : un écran tient dans la fenêtre, ou défile proprement. Ce bouton fait avancer : « passer » ou « plus tard » existe, mais en retrait, jamais à la place la plus visible.
 3. **Peu de cartes, pas de bordures.** Le texte se pose sur le fond. Une carte n'existe que si elle regroupe vraiment quelque chose.
 4. **L'écran ne saute pas.** Dans un parcours, le bouton reste en place et seul le contenu change, sur place, par un fondu. Rien ne glisse sur le côté sans raison.
 5. **Montre au lieu d'expliquer.** Une barre qui se remplit remplace « ton programme se prépare ». Une couleur distingue deux zones mieux qu'une étiquette.
@@ -27,6 +27,8 @@ Ce skill vaut pour tous les projets. Le `DESIGN.md` du projet donne le style (co
 12. **Le texte se lit du premier coup.** Rien ne transparaît derrière lui. Une police décorative se garde pour peu d'endroits, et on vérifie qu'elle a toutes les lettres de la langue (les accents compris). Trop d'effets de titre font générique.
 13. **Un contrôle a l'air de ce qu'il fait.** Un sélecteur ressemble à un menu (une icône, un chevron), pas à un champ où l'on tape. Si la personne se demande ce que c'est, le dessin a échoué.
 14. **Ça se juge sur le vrai rendu.** L'agent regarde l'écran qui tourne et recommence jusqu'à ce que ce soit beau, pas jusqu'à ce que la liste soit cochée. Un rendu correct mais générique est refusé.
+15. **Une refonte part de ce qui marche.** Avant de remplacer un écran, liste ce que l'ancien faisait bien (une animation, une recherche rapide, un formulaire rodé) et garde-le. On change ce qui gêne, on ne refait pas tout : ce que les gens aimaient sans le dire disparaît sinon en silence. Exemple inventé : une nouvelle carte qui perd l'ouverture fluide des fiches de l'ancienne semble moins bien, même plus belle.
+16. **Le retour se voit dans l'écran, pas dans un message de plus.** Quand le changement se voit déjà (une photo qui change, une page qui s'ouvre), pas de message de succès. Une erreur s'affiche là où elle arrive, avec sa vraie cause et ce qu'on peut faire. Un vrai succès qui compte a son écran, avec la suite. Un message passager ne cache jamais la navigation. Exemple inventé : « connexion réussie » en bas de l'écran n'apprend rien à qui voit déjà son compte.
 
 ## Combien d'interface ? La friction se décide
 Avant de dessiner, écris en une phrase à quoi sert l'interface de ce produit. Le nombre d'écrans, de champs et de boutons en découle.
@@ -62,6 +64,7 @@ Une réussite (une série, une chose gagnée, la fin d'un effort) a le droit d'�
 - L'animation est une fonction du temps, testée.
 
 ## Les visuels et les vidéos
+- **La direction artistique part du message** : ce qu'on veut faire ressentir, et pourquoi. Chaque effet sert ce message ; un effet joli qui ne dit rien sort.
 - Courts, fluides, sans intro ni texte qui décrit.
 - À vitesse réelle, avec des données réalistes. Une vidéo qui saccade ne sort pas.
 - Fidèles au réel : une image générée ne change pas la forme d'un objet réel et n'ajoute rien qui n'existe pas.

@@ -47,6 +47,7 @@
 - **La source fait foi, pas un ancien rapport.** Un vieux document, une analyse passée ou un commentaire peuvent être faux : revérifie dans le code et dans le produit qui tourne. « Inconnu » vaut mieux qu'un fait faux recopié.
 - **Vérifie de l'extérieur**, comme le verrait une personne ou un client, pas en relisant ta propre configuration.
 - **Une relecture adverse cherche à invalider** : ce qui est affirmé est-il vrai, ce qui était demandé est-il fait, et ce changement est-il vraiment nécessaire ? Plusieurs relecteurs, chacun avec un contexte neuf.
+- **Un retour se discute avant de s'appliquer.** Dis ce que tu en penses. Quand le meilleur choix n'est pas sûr, fais une variante à côté de l'existant, sans y toucher, pour comparer : la personne choisit sur pièce, et ce qui marchait n'est pas perdu.
 - **Un changement risqué se livre bloc par bloc**, avec la commande de retour arrière prête avant de commencer. On ne coupe l'ancien chemin qu'une fois le nouveau prouvé.
 - **Une refonte garde le comportement** : les tests s'écrivent sur l'ancien système, puis le nouveau les passe sans qu'on y touche. Avant la bascule, cherche ce qui ferait perdre des utilisateurs ou du référencement, y compris ce que personne n'a pensé à demander.
 - Mesure avant de toucher. Corrige la cause, pas le symptôme. N'affaiblis jamais un garde-fou pour passer.
