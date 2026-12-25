@@ -35,6 +35,7 @@ Pars de [`../../templates/mobile-app/`](../../templates/mobile-app/) : `CLAUDE.m
 - **La fiche** : [`app-store-optimization`](../app-store-optimization/SKILL.md). Captures et visuels sont prêts avant la review.
 - **Tout passe par le CLI ou l'API** du store, le navigateur en dernier recours. Jamais un copier-coller pour l'humain.
 - **Des testeurs pendant la review** (un groupe interne, un groupe de proches). On ne casse pas une review en cours pour un petit correctif.
+- **Les correctifs se regroupent** dans une version qui en porte plusieurs, pas une par correctif : les testeurs mettent à jour une fois, la review passe une fois. Elle part en test pour tous, et la version de prod attend, prête à publier, le geste du propriétaire.
 - **Un refus se répond point par point**, avec une vidéo de l'app en usage ou les captures demandées, et la liste des appareils testés.
 - Le code d'un build envoyé au store est sur `main`. Préviens l'humain à chaque sortie.
 
