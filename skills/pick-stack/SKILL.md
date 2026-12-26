@@ -18,7 +18,7 @@ Une stack de développeur solo qui travaille avec des agents : peu chère, auto-
 - **Une machine toujours allumée pour ce qui exige du matériel** : les builds iOS demandent un Mac. Elle porte aussi les runners de CI auto-hébergés et une session à distance qu'on pilote depuis le téléphone. Un seul build lourd à la fois, sinon tout ralentit.
 - **Un serveur pour les petits projets** (API, sites, outils auto-hébergés), avec une plateforme de déploiement qui fait le travail (Dokploy, par exemple). Lire y est libre ; écrire en prod demande l'accord écrit.
 - **Un serveur à part pour la prod d'un projet qui compte**, avec ses sauvegardes hors de la machine.
-- **Un réseau privé** (Tailscale ou équivalent) pour tous les accès d'administration.
+- **Un réseau privé** (Tailscale ou équivalent) pour tous les accès d'administration. Chaque serveur se sécurise avant de porter quoi que ce soit ([`secure-vps`](../secure-vps/SKILL.md)).
 
 ## Les choix par défaut, et pourquoi
 | Besoin | Choix | Pourquoi |

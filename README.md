@@ -22,6 +22,7 @@ Chaque skill donne un principe, sa raison et les questions à se poser. Les exem
 | [`design-backend`](skills/design-backend/SKILL.md) | Avant d'écrire un back-end ou une nouvelle brique |
 | [`pick-stack`](skills/pick-stack/SKILL.md) | Au démarrage d'un projet, ou avant d'ajouter un service |
 | [`ci-cd`](skills/ci-cd/SKILL.md) | Monter, accélérer ou réparer une CI et le déploiement depuis `main` |
+| [`secure-vps`](skills/secure-vps/SKILL.md) | Sécuriser un serveur, cloisonner ce qu'il porte, ou auditer un serveur en service |
 | [`social-content`](skills/social-content/SKILL.md) | Les posts réseaux |
 | [`seo-content`](skills/seo-content/SKILL.md) | Un article, un comparatif, le référencement, les citations par les IA |
 | [`product-analytics`](skills/product-analytics/SKILL.md) | Ce qu'on mesure, et comment on décide avec |

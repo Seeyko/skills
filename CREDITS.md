@@ -46,4 +46,5 @@ Les skills tiers que ce dépôt utilise, et les créateurs dont il s'inspire. Un
 | **LegWork** (studio) | Le niveau d'animation d'un parcours d'accueil : une seule caméra qui descend du plus large au plus précis. On en garde le mouvement, pas l'ambiance. |
 | Le dessin animé fait main (Cuphead) | L'âme d'une mascotte qui bouge : image par image, jamais un pantin vectoriel articulé. |
 | Le guide « How we write » du NHS | Une charte d'écriture simple et humaine. |
+| Les docs de **Docker** ([pare-feu](https://docs.docker.com/engine/network/packet-filtering-firewalls/)) et de **Tailscale** ([`ufw`](https://tailscale.com/docs/how-to/secure-ubuntu-server-with-ufw)) | Pourquoi un port publié contourne le pare-feu, et comment réserver l'administration au réseau privé. |
 | Le guide « distribution-101 » | Une base pour un plan de distribution. |
